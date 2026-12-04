@@ -11,9 +11,9 @@ const asset = (p) => {
 const testimonials = [
   {
     id: 'test-sol',
-    name: 'ทีมผู้บริหาร SOL Dental Studio',
+    name: 'SOL Dental Studio',
     role: 'คลินิกทันตกรรม & สุขภาพความงาม',
-    quote: '“หลังจากร่วมงานกับ Ultra Creator พอเรามี Content ลงอย่างต่อเนื่องทุกวัน คนไข้และลูกค้าเห็นช่องเยอะขึ้นชัดเจน ผลลัพธ์โตขึ้นจริง และที่สำคัญคือราคาสมเหตุสมผล คุ้มค่ามากครับ”',
+    quote: '“คนไข้และลูกค้าเห็นช่องเยอะขึ้นชัดเจน ผลลัพธ์โตขึ้นจริง”',
     clip: {
       id: 'testimonial-sol',
       title: 'รีวิวความประทับใจจาก SOL Dental Studio',
@@ -26,9 +26,9 @@ const testimonials = [
   },
   {
     id: 'test-doctorvan',
-    name: 'คุณหมอแวน & ทีมแพทย์คลินิก',
+    name: 'คุณหมอแวน (Doctor Van)',
     role: 'คลินิกแพทย์เฉพาะทาง (Doctor Van)',
-    quote: '“ตอนแรกกังวลเพราะเขิน ไม่ค่อยกล้าออกหน้ากล้อง แต่ทีมงานช่วยคิดคอนเทนต์และปูสคริปต์ให้แบบไม่ฝืนธรรมชาติ จนเกิดกระแส Organic 100% คนทักจำหน้าคุณหมอได้จริง ผลลัพธ์คุ้มค่ากว่ายิงแอดมากครับ”',
+    quote: '“เกิดกระแส Organic 100% คนทักจำหน้าคุณหมอได้จริง คุ้มค่ากว่ายิงแอดมาก”',
     clip: {
       id: 'testimonial-doctorvan',
       title: 'รีวิวความประทับใจจากคุณหมอแวน & ทีมแพทย์',
@@ -41,9 +41,9 @@ const testimonials = [
   },
   {
     id: 'test-educator',
-    name: 'พาร์ทเนอร์สถาบันสอนภาษา & ครีเอเตอร์',
+    name: 'สถาบันสอนภาษา & ครีเอเตอร์',
     role: 'Education & Language Creator',
-    quote: '“นักเรียนทักถามถึงคลิปตลอดว่าเข้าใจง่ายและไวรัลมาก ทีมงานมืออาชีพสุดๆ ทั้งงานภาพ กล้อง แสง และสคริปต์ตรงตามไทป์ที่ตามหา ช่วยให้งานง่ายขึ้นและยอด Engagement โตเร็วขึ้นต่อเนื่องเลยค่ะ”',
+    quote: '“คลิปไวรัล เข้าใจง่าย นักเรียนทักถามตลอด ยอด Engagement โตเร็วขึ้นต่อเนื่อง”',
     clip: {
       id: 'testimonial-educator',
       title: 'รีวิวความประทับใจจากพาร์ทเนอร์สายการศึกษา',
@@ -208,56 +208,39 @@ export default function Work({ onSelect, onOpen, motion = true, t }) {
             <article
               key={item.id}
               className={`testimonial-card ${active === i ? 'is-active' : ''}`}
-              aria-label={`Testimonial ${item.name} (${i + 1}/${activeTestimonials.length})`}
+              onClick={() => handleVideoClick(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleVideoClick(item);
+                }
+              }}
+              role="button"
+              tabIndex={active === i ? 0 : -1}
+              aria-label={`Play interview ${item.name} (${i + 1}/${activeTestimonials.length})`}
             >
-              {/* Vertical Layout Grid */}
-              <div className="testimonial-vertical-layout">
-                {/* 1. Left/Primary: Vertical Video Card (9:16) */}
-                <div
-                  className="testimonial-video-col"
-                  onClick={() => handleVideoClick(item)}
-                  role="button"
-                  tabIndex={active === i ? 0 : -1}
-                  aria-label={`Play interview ${item.name}`}
-                >
-                  <div className="testimonial-video-box">
-                    <img
-                      src={asset(item.clip.poster)}
-                      alt={item.name}
-                      className="testimonial-video-poster"
-                      loading="lazy"
-                    />
-                    <div className="testimonial-video-overlay" />
-                    <span className="testimonial-platform-tag">{item.clip.platform}</span>
+              <div className="testimonial-video-box">
+                <img
+                  src={asset(item.clip.poster)}
+                  alt={item.name}
+                  className="testimonial-video-poster"
+                  loading="lazy"
+                />
+                <div className="testimonial-video-overlay" />
+                <span className="testimonial-platform-tag">{item.clip.platform}</span>
 
-                    {/* Circular Play Button */}
-                    <div className="testimonial-play-btn" aria-hidden="true">
-                      <span>▶</span>
-                    </div>
-
-                    <div className="testimonial-video-caption">
-                      <span className="testimonial-video-tip">{ts?.clickToWatch || 'กดเพื่อดูคลิปรีวิว ↗'}</span>
-                    </div>
-                  </div>
+                {/* Circular Play Button */}
+                <div className="testimonial-play-btn" aria-hidden="true">
+                  <span>▶</span>
                 </div>
 
-                {/* 2. Right/Secondary: Client Info & Quote */}
+                {/* Bottom Overlay Info: Name + Short Quote */}
                 <div className="testimonial-info-col">
-                  <div className="testimonial-header-tag">
-                    <span className="testimonial-pill-tag">{ts?.spotlight || 'PARTNER SPOTLIGHT'}</span>
-                  </div>
-
                   <h3 className="testimonial-name">{item.name}</h3>
-                  <p className="testimonial-role">{item.role}</p>
-
                   <blockquote className="testimonial-quote">
                     {item.quote}
                   </blockquote>
                 </div>
-              </div>
-
-              <div className="testimonial-card-foot">
-                <span>0{i + 1} / 0{activeTestimonials.length}</span>
               </div>
             </article>
           ))}

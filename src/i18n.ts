@@ -131,9 +131,9 @@ export const translations = {
       items: [
         {
           id: 'test-sol',
-          name: 'ทีมผู้บริหาร SOL Dental Studio',
+          name: 'SOL Dental Studio',
           role: 'คลินิกทันตกรรม & สุขภาพความงาม',
-          quote: '“หลังจากร่วมงานกับ Ultra Creator พอเรามี Content ลงอย่างต่อเนื่องทุกวัน คนไข้และลูกค้าเห็นช่องเยอะขึ้นชัดเจน ผลลัพธ์โตขึ้นจริง และที่สำคัญคือราคาสมเหตุสมผล คุ้มค่ามากครับ”',
+          quote: '“คนไข้และลูกค้าเห็นช่องเยอะขึ้นชัดเจน ผลลัพธ์โตขึ้นจริง”',
           clip: {
             id: 'testimonial-sol',
             title: 'รีวิวความประทับใจจาก SOL Dental Studio',
@@ -146,9 +146,9 @@ export const translations = {
         },
         {
           id: 'test-doctorvan',
-          name: 'คุณหมอแวน & ทีมแพทย์คลินิก',
+          name: 'คุณหมอแวน (Doctor Van)',
           role: 'คลินิกแพทย์เฉพาะทาง (Doctor Van)',
-          quote: '“ตอนแรกกังวลเพราะเขิน ไม่ค่อยกล้าออกหน้ากล้อง แต่ทีมงานช่วยคิดคอนเทนต์และปูสคริปต์ให้แบบไม่ฝืนธรรมชาติ จนเกิดกระแส Organic 100% คนทักจำหน้าคุณหมอได้จริง ผลลัพธ์คุ้มค่ากว่ายิงแอดมากครับ”',
+          quote: '“เกิดกระแส Organic 100% คนทักจำหน้าคุณหมอได้จริง คุ้มค่ากว่ายิงแอดมาก”',
           clip: {
             id: 'testimonial-doctorvan',
             title: 'รีวิวความประทับใจจากคุณหมอแวน & ทีมแพทย์',
@@ -161,9 +161,9 @@ export const translations = {
         },
         {
           id: 'test-educator',
-          name: 'พาร์ทเนอร์สถาบันสอนภาษา & ครีเอเตอร์',
+          name: 'สถาบันสอนภาษา & ครีเอเตอร์',
           role: 'Education & Language Creator',
-          quote: '“นักเรียนทักถามถึงคลิปตลอดว่าเข้าใจง่ายและไวรัลมาก ทีมงานมืออาชีพสุดๆ ทั้งงานภาพ กล้อง แสง และสคริปต์ตรงตามไทป์ที่ตามหา ช่วยให้งานง่ายขึ้นและยอด Engagement โตเร็วขึ้นต่อเนื่องเลยค่ะ”',
+          quote: '“คลิปไวรัล เข้าใจง่าย นักเรียนทักถามตลอด ยอด Engagement โตเร็วขึ้นต่อเนื่อง”',
           clip: {
             id: 'testimonial-educator',
             title: 'รีวิวความประทับใจจากพาร์ทเนอร์สายการศึกษา',
@@ -378,9 +378,9 @@ export const translations = {
       items: [
         {
           id: 'test-sol',
-          name: 'Executive Team, SOL Dental Studio',
+          name: 'SOL Dental Studio',
           role: 'Premier Dental & Healthcare Clinic',
-          quote: '“Since partnering with Ultra Creator for daily video content, our patient and client reach has grown noticeably. Real results, consistent delivery, and very reasonable pricing!”',
+          quote: '“Patient and client reach grew noticeably with real, measurable results.”',
           clip: {
             id: 'testimonial-sol',
             title: 'Verified Review: SOL Dental Studio',
@@ -393,9 +393,9 @@ export const translations = {
         },
         {
           id: 'test-doctorvan',
-          name: 'Dr. Van & Medical Team',
+          name: 'Doctor Van Clinic',
           role: 'Specialist Healthcare Clinic (Doctor Van)',
-          quote: '“We were initially camera-shy, but the team guided our ideas and scripts naturally without forcing anything. We gained 100% organic recognition—way more rewarding than buying ads!”',
+          quote: '“100% organic growth—patients recognize the doctor right away, better than paid ads.”',
           clip: {
             id: 'testimonial-doctorvan',
             title: 'Verified Review: Dr. Van & Medical Team',
@@ -408,9 +408,9 @@ export const translations = {
         },
         {
           id: 'test-educator',
-          name: 'Education & Language Partner',
+          name: 'Language Academy Partner',
           role: 'Education & Language Creator',
-          quote: '“Students keep asking about our videos—they say they are amazing, super easy to understand, and go viral! Ultra Creator is super professional with camera, lighting, and fast-growing engagement.”',
+          quote: '“Viral, easy-to-follow videos that keep students asking and engagement growing fast.”',
           clip: {
             id: 'testimonial-educator',
             title: 'Verified Review: Education Partner',
@@ -625,9 +625,9 @@ export const translations = {
       items: [
         {
           id: 'test-sol',
-          name: 'SOL Dental Studio 管理团队',
+          name: 'SOL Dental Studio',
           role: '知名口腔医疗与美学机构',
-          quote: '“自从与 Ultra Creator 合作并保持每日内容更新后，患者和客户对我们机构的关注度明显暴增，效果实实在在，且制作收费非常合理公道！”',
+          quote: '“患者和客户明显更多地看到我们的频道，增长效果实实在在。”',
           clip: {
             id: 'testimonial-sol',
             title: 'SOL Dental Studio 客户真实专访实录',
@@ -640,9 +640,9 @@ export const translations = {
         },
         {
           id: 'test-doctorvan',
-          name: 'Van 医生与医疗团队',
+          name: 'Van 医生医疗团队',
           role: '专科医疗健康机构 (Doctor Van)',
-          quote: '“起初面对镜头很紧张，但团队自然地帮我们梳理内容思路与脚本框架，带来 100% 自然流量曝光，患者见面都能一眼认出医生，比单纯买广告划算太多！”',
+          quote: '“带来 100% 自然流量曝光，患者一眼就能认出医生，比投流更划算。”',
           clip: {
             id: 'testimonial-doctorvan',
             title: 'Van 医生与医疗团队真实口碑专访',
@@ -655,9 +655,9 @@ export const translations = {
         },
         {
           id: 'test-educator',
-          name: '合作教育机构主理人',
+          name: '合作语言教育机构',
           role: 'Education & Language Creator',
-          quote: '“学员们不断夸赞我们的视频既清晰又容易理解，频频走红！团队在画面、布光与脚本调性上极度专业，互动增长速度越来越快！”',
+          quote: '“视频清晰易懂且频频走红，学员不断咨询，互动增长非常快。”',
           clip: {
             id: 'testimonial-educator',
             title: '合作教育机构主理人专访实录',
