@@ -57,12 +57,12 @@ export default function FloatingLineButton({ lang = 'th' }: FloatingLineButtonPr
 
           t3 = setTimeout(() => {
             if (!cancelled) runCycle();
-          }, 1200);
-        }, 5200);
-      }, 1750);
+          }, 12000);
+        }, 4800);
+      }, 1600);
     };
 
-    const initTimer = setTimeout(runCycle, 450);
+    const initTimer = setTimeout(runCycle, 1000);
 
     return () => {
       cancelled = true;

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
+import { ArrowRight, ArrowDown, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
 import { useVideoScrub } from './useVideoScrub';
 import Story from './components/Story';
 import Creators from './components/Creators';
@@ -1201,15 +1201,14 @@ export default function App() {
         </main>
       )}
 
-      {/* BOTTOM SCROLL INDICATOR (Visible during Hero & Flythrough, hides at 01 / Portfolio) */}
+      {/* BOTTOM SCROLL ARROW (Visible during Hero & Flythrough, hides at 01 / Portfolio) */}
       {currentPage === 'home' && isSiteLoaded && !hasReachedPortfolio && (
         <div
           className={`hero-scroll-indicator ${isWhite ? 'is-dark-bg' : 'is-light-bg'}`}
           aria-hidden="true"
         >
-          <span className="hero-scroll-label">SCROLL</span>
           <span className="hero-scroll-arrows">
-            <ChevronDown size={15} strokeWidth={2.2} />
+            <ArrowDown size={30} strokeWidth={2.4} />
           </span>
         </div>
       )}
