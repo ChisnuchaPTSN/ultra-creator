@@ -293,7 +293,7 @@ html[lang="zh"] .eyebrow {
   background: linear-gradient(180deg, #170719 0%, #250f28 35%, #18071a 80%, #0d0210 100%);
   padding: 120px 0 130px;
   scroll-margin-top: 120px;
-  --testimonial-width: min(460px, 88vw);
+  --testimonial-width: min(400px, 86vw);
 }
 
 .testimonials-heading-wrap {
@@ -382,40 +382,35 @@ html[lang="zh"] .eyebrow {
   cursor: pointer;
   border-radius: 20px;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px 0;
-  background: radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.14) 0%, rgba(18, 5, 22, 0.72) 78%);
-  border: 1px solid rgba(240, 215, 255, 0.1);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .testimonial-video-col:hover {
   transform: scale(1.015);
-  border-color: rgba(232, 121, 249, 0.35);
 }
 
 .testimonial-video-box {
   position: relative;
-  aspect-ratio: 9 / 16;
-  width: min(232px, 60%);
-  border-radius: 18px;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(240, 215, 255, 0.25);
+  border: 1px solid rgba(240, 215, 255, 0.22);
   background: #140416;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
 .testimonial-video-poster {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.06);
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .testimonial-video-col:hover .testimonial-video-poster {
-  transform: scale(1.05);
+  transform: scale(1.11);
 }
 
 .testimonial-video-overlay {
@@ -601,7 +596,7 @@ html[lang="zh"] .eyebrow {
 @media (max-width: 768px) {
   .testimonials-section,
   .testimonials-section.section {
-    --testimonial-width: min(350px, 88vw);
+    --testimonial-width: min(326px, 86vw);
     padding: 58px 0 68px;
   }
   .testimonials-heading-wrap {
@@ -615,13 +610,12 @@ html[lang="zh"] .eyebrow {
     gap: 12px;
   }
   .testimonial-video-col {
-    padding: 10px 0;
     border-radius: 16px;
   }
   .testimonial-video-box {
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 4 / 5;
     border-radius: 16px;
-    width: min(204px, 62%);
+    width: 100%;
   }
   .testimonial-name {
     font-size: 17px;
@@ -1487,8 +1481,8 @@ html[lang="zh"] .eyebrow {
 /* Floating LINE OA Circular Draggable Widget */
 .floating-line-wrap {
   position: fixed;
-  right: 26px;
-  bottom: 84px;
+  right: 28px;
+  bottom: 118px;
   z-index: 65;
   display: flex;
   flex-direction: column;
@@ -1498,18 +1492,23 @@ html[lang="zh"] .eyebrow {
   cursor: grab;
 }
 
+.floating-line-wrap.is-magnetic {
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .floating-line-wrap.align-left {
   align-items: flex-start;
 }
 
 .floating-line-wrap.is-dragging {
   cursor: grabbing;
+  transition: none;
 }
 
 .floating-line-circle {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   border-radius: 9999px;
   display: grid;
   place-items: center;
@@ -1518,9 +1517,9 @@ html[lang="zh"] .eyebrow {
   background: radial-gradient(circle at 30% 28%, #16e36a 0%, #06c755 58%, #049e42 100%);
   border: 2px solid rgba(240, 215, 255, 0.45);
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(6, 199, 85, 0.38),
-    0 0 18px rgba(192, 132, 252, 0.28),
+    0 14px 36px rgba(0, 0, 0, 0.58),
+    0 0 28px rgba(6, 199, 85, 0.4),
+    0 0 20px rgba(192, 132, 252, 0.3),
     inset 0 1px 2px rgba(255, 255, 255, 0.45);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s, border-color 0.25s;
 }
@@ -1613,7 +1612,7 @@ html[lang="zh"] .eyebrow {
 .chat-bubble-tail {
   position: absolute;
   bottom: -6px;
-  right: 22px;
+  right: 26px;
   width: 10px;
   height: 10px;
   background: rgba(26, 8, 30, 0.97);
@@ -1624,7 +1623,7 @@ html[lang="zh"] .eyebrow {
 
 .floating-line-wrap.align-left .chat-bubble-tail {
   right: auto;
-  left: 22px;
+  left: 26px;
 }
 
 .floating-line-wrap.flip-below .chat-bubble-tail {
@@ -1705,16 +1704,16 @@ html[lang="zh"] .eyebrow {
     gap: 7px;
   }
   .floating-line-wrap {
-    right: 16px;
-    bottom: 72px;
+    right: 20px;
+    bottom: 102px;
   }
   .floating-line-circle {
-    width: 56px;
-    height: 56px;
+    width: 62px;
+    height: 62px;
   }
   .floating-line-svg {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
   }
   .floating-chat-bubble {
     padding: 7px 12px;
