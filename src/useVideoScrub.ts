@@ -34,7 +34,11 @@ function getTrackDescription(file: any, track: any): Uint8Array | undefined {
   return undefined;
 }
 
-export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [0, 1]) {
+export function useVideoScrub(
+  videoSrc: string,
+  scrubRange: [number, number] = [0, 1],
+  enabled = true
+) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -49,6 +53,7 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
   const currentRef = useRef(0);
   const targetRef = useRef(0);
   const durRef = useRef(0);
+  const lastReportedPRef = useRef(-1);
 
   const readyRef = useRef(false);
   const revertedRef = useRef(false);
@@ -56,7 +61,6 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
   const buildingRef = useRef(false);
   const lastIndexDrawnRef = useRef(-1);
 
-  // Compute scroll progress p = clamp(0, 1, (window.scrollY - containerTop) / (container.offsetHeight - window.innerHeight))
   const getProgress = useCallback(() => {
     const container = containerRef.current;
     if (!container) return 0;
@@ -67,8 +71,22 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
     return clamp(0, 1, currentScroll / scrollSpan);
   }, []);
 
-  // Update duration from video element metadata
+  const reportProgress = useCallback((p: number) => {
+    const prev = lastReportedPRef.current;
+    if (
+      prev < 0 ||
+      p === 0 ||
+      p === 1 ||
+      Math.abs(p - prev) >= 0.0025
+    ) {
+      lastReportedPRef.current = p;
+      setScrollProgress(p);
+    }
+  }, []);
+
+  // Update duration from video element metadata (only when video scrub enabled)
   useEffect(() => {
+    if (!enabled) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -86,7 +104,7 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
     return () => {
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
     };
-  }, []);
+  }, [enabled]);
 
   // Frame Bank binary search for closest timestamp
   const findNearestFrameIndex = useCallback((targetTs: number): number => {
@@ -125,14 +143,12 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
           .then((bmp) => {
             lru.set(k, bmp);
           })
-          .catch((err) => {
-            console.warn('createImageBitmap failed for index', k, err);
+          .catch(() => {
             lru.delete(k);
           });
       }
     }
 
-    // Evict oldest / furthest when size exceeds LRU_MAX
     while (lru.size > LRU_MAX) {
       let furthestKey: number | null = null;
       let maxDist = -1;
@@ -155,32 +171,26 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
     }
   }, []);
 
-  // Frame Bank Builder using WebCodecs + MP4Box
+  // Frame Bank Builder using WebCodecs + MP4Box (only runs when enabled on desktop + fast network)
   const buildFrameBank = useCallback(async () => {
-    if (buildingRef.current || readyRef.current || revertedRef.current) return;
+    if (!enabled || buildingRef.current || readyRef.current || revertedRef.current) return;
     if (typeof window === 'undefined') return;
 
-    // Skip if reduced motion or WebCodecs VideoDecoder not supported
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || typeof window.VideoDecoder === 'undefined') {
-      console.log('Skipping frame bank: reduced motion or VideoDecoder unsupported');
       revertedRef.current = true;
       return;
     }
 
     buildingRef.current = true;
 
-    // 60s Watchdog timer
     const watchdogTimer = setTimeout(() => {
       if (!paintedRef.current) {
-        console.warn('Watchdog expired (60s): reverting to video currentTime seeking fallback');
         revertedRef.current = true;
         readyRef.current = false;
         setCanvasLive(false);
       }
     }, WATCHDOG);
-
-    let retrySoftware = false;
 
     const runDecoder = async (hardwarePreference: HardwarePreference): Promise<boolean> => {
       try {
@@ -199,8 +209,7 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
           const offscreen = document.createElement('canvas');
           const offCtx = offscreen.getContext('2d');
 
-          let sampleQueue: any[] = [];
-          let feedingActive = false;
+          const sampleQueue: any[] = [];
 
           const feedNextChunks = () => {
             if (!decoder || decoder.state !== 'configured') return;
@@ -241,8 +250,7 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
                 0.82
               );
             },
-            error: (err: any) => {
-              console.warn(`VideoDecoder (${hardwarePreference}) error:`, err);
+            error: () => {
               if (decoder && decoder.state !== 'closed') {
                 decoder.close();
               }
@@ -267,8 +275,7 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
                 description,
                 hardwareAcceleration: hardwarePreference,
               });
-            } catch (cfgErr) {
-              console.warn(`Failed to configure decoder with ${hardwarePreference}:`, cfgErr);
+            } catch {
               resolve(false);
               return;
             }
@@ -282,18 +289,15 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
             feedNextChunks();
           };
 
-          mp4boxFile.onError = (err: any) => {
-            console.warn('MP4Box parse error:', err);
+          mp4boxFile.onError = () => {
             resolve(false);
           };
 
-          // Append buffer to mp4box
           const fileBuf = buffer as any;
           fileBuf.fileStart = 0;
           mp4boxFile.appendBuffer(fileBuf);
           mp4boxFile.flush();
 
-          // Check for completion
           const checkDoneInterval = setInterval(async () => {
             if (sampleQueue.length === 0 && activeBlobEncodings === 0 && collectedBank.length > 0) {
               clearInterval(checkDoneInterval);
@@ -306,26 +310,20 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
                 decoder.close();
               }
 
-              // Sort bank chronologically by ts
               collectedBank.sort((a, b) => a.ts - b.ts);
               bankRef.current = collectedBank;
               readyRef.current = true;
-              console.log(`Frame bank live: decoded ${collectedBank.length} frames`);
               resolve(true);
             }
           }, 150);
         });
-      } catch (e) {
-        console.warn(`Decoder run failed (${hardwarePreference}):`, e);
+      } catch {
         return false;
       }
     };
 
-    // Attempt hardware decode first
     let success = await runDecoder('prefer-hardware');
     if (!success && !revertedRef.current) {
-      console.log('Retrying with prefer-software hardware acceleration...');
-      retrySoftware = true;
       success = await runDecoder('prefer-software');
     }
 
@@ -336,11 +334,11 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
       readyRef.current = false;
       setCanvasLive(false);
     }
-  }, [videoSrc]);
+  }, [videoSrc, enabled]);
 
-  // Launch build after window load
+  // Launch frame bank only when enabled
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (!enabled || typeof window === 'undefined') return;
 
     if (document.readyState === 'complete') {
       buildFrameBank();
@@ -349,93 +347,114 @@ export function useVideoScrub(videoSrc: string, scrubRange: [number, number] = [
       window.addEventListener('load', handleLoad, { once: true });
       return () => window.removeEventListener('load', handleLoad);
     }
-  }, [buildFrameBank]);
+  }, [buildFrameBank, enabled]);
 
-  // Main rAF loop every frame
+  // Demand-driven scroll + rAF loop (zero idle CPU burn)
   useEffect(() => {
-    let animId: number;
-    let lastTime = performance.now();
+    let animId = 0;
+    let lastTime = 0;
+    let active = false;
 
-    const loop = (now: number) => {
-      const deltaSeconds = (now - lastTime) / 1000;
+    const tick = (now: number) => {
+      animId = 0;
+      const deltaSeconds = lastTime ? (now - lastTime) / 1000 : 0.016;
       lastTime = now;
-      const dt = Math.min(0.1, deltaSeconds);
+      const dt = Math.min(0.05, deltaSeconds);
 
       const p = getProgress();
-      setScrollProgress(p);
+      reportProgress(p);
 
-      const dur = durRef.current;
-      if (dur > 0) {
-        const normalizedP = clamp(0, 1, (p - scrubRange[0]) / (scrubRange[1] - scrubRange[0]));
-        const target = normalizedP * dur;
-        targetRef.current = target;
+      let needsAnotherFrame = false;
 
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
-          currentRef.current = target;
-        } else {
-          currentRef.current += (target - currentRef.current) * (1 - Math.exp(-dt * LERP_TAU));
-          if (Math.abs(target - currentRef.current) < SNAP) {
+      if (enabled) {
+        const dur = durRef.current;
+        if (dur > 0) {
+          const normalizedP = clamp(0, 1, (p - scrubRange[0]) / (scrubRange[1] - scrubRange[0]));
+          const target = normalizedP * dur;
+          targetRef.current = target;
+
+          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReducedMotion) {
             currentRef.current = target;
-          }
-        }
-
-        const current = currentRef.current;
-
-        // If frame bank is ready, render to canvas
-        if (readyRef.current && bankRef.current.length > 0) {
-          const nearestIdx = findNearestFrameIndex(current * 1e6);
-          if (nearestIdx >= 0) {
-            warmLRU(nearestIdx);
-
-            const canvas = canvasRef.current;
-            if (canvas) {
-              const ctx = canvas.getContext('2d');
-              const bmp = lruRef.current.get(nearestIdx);
-
-              if (bmp && ctx) {
-                if (canvas.width !== bmp.width || canvas.height !== bmp.height) {
-                  canvas.width = bmp.width;
-                  canvas.height = bmp.height;
-                }
-                ctx.drawImage(bmp, 0, 0);
-                lastIndexDrawnRef.current = nearestIdx;
-
-                if (!paintedRef.current) {
-                  paintedRef.current = true;
-                  setCanvasLive(true);
-                }
-              }
+          } else {
+            const diff = target - currentRef.current;
+            currentRef.current += diff * (1 - Math.exp(-dt * LERP_TAU));
+            if (Math.abs(target - currentRef.current) < SNAP) {
+              currentRef.current = target;
+            } else {
+              needsAnotherFrame = true;
             }
           }
-        } else {
-          // Fallback: video element currentTime seeking
-          const video = videoRef.current;
-          if (video && !video.seeking) {
-            if (Math.abs(video.currentTime - current) > 0.01) {
-              video.currentTime = current;
+
+          const current = currentRef.current;
+
+          if (readyRef.current && bankRef.current.length > 0) {
+            const nearestIdx = findNearestFrameIndex(current * 1e6);
+            if (nearestIdx >= 0 && nearestIdx !== lastIndexDrawnRef.current) {
+              warmLRU(nearestIdx);
+
+              const canvas = canvasRef.current;
+              const bmp = lruRef.current.get(nearestIdx);
+              if (canvas && bmp) {
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                  if (canvas.width !== bmp.width || canvas.height !== bmp.height) {
+                    canvas.width = bmp.width;
+                    canvas.height = bmp.height;
+                  }
+                  ctx.drawImage(bmp, 0, 0);
+                  lastIndexDrawnRef.current = nearestIdx;
+
+                  if (!paintedRef.current) {
+                    paintedRef.current = true;
+                    setCanvasLive(true);
+                  }
+                }
+              } else if (!bmp) {
+                // Keep ticking until warmLRU finishes creating bitmap
+                needsAnotherFrame = true;
+              }
+            }
+          } else {
+            const video = videoRef.current;
+            if (video && !video.seeking && p < 0.99) {
+              if (Math.abs(video.currentTime - current) > 0.04) {
+                video.currentTime = current;
+              }
             }
           }
         }
       }
 
-      animId = requestAnimationFrame(loop);
+      if (needsAnotherFrame) {
+        animId = requestAnimationFrame(tick);
+      } else {
+        active = false;
+        lastTime = 0;
+      }
     };
 
-    animId = requestAnimationFrame(loop);
-
-    const handleResize = () => {
-      setScrollProgress(getProgress());
+    const scheduleTick = () => {
+      if (!active && !animId) {
+        active = true;
+        animId = requestAnimationFrame(tick);
+      }
     };
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('orientationchange', handleResize);
+
+    // Initial calculation on mount
+    scheduleTick();
+
+    window.addEventListener('scroll', scheduleTick, { passive: true });
+    window.addEventListener('resize', scheduleTick, { passive: true });
+    window.addEventListener('orientationchange', scheduleTick, { passive: true });
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('orientationchange', handleResize);
+      if (animId) cancelAnimationFrame(animId);
+      window.removeEventListener('scroll', scheduleTick);
+      window.removeEventListener('resize', scheduleTick);
+      window.removeEventListener('orientationchange', scheduleTick);
     };
-  }, [getProgress, findNearestFrameIndex, warmLRU]);
+  }, [enabled, getProgress, reportProgress, findNearestFrameIndex, warmLRU, scrubRange]);
 
   return {
     containerRef,

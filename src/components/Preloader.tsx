@@ -22,7 +22,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     let isMounted = true;
     let targetProgress = 0;
     const startTime = performance.now();
-    const MIN_DURATION = 1200;
+    const MIN_DURATION = 650;
 
     // 1. Task: Fonts ready
     const fontPromise = (document as any).fonts ? (document as any).fonts.ready : Promise.resolve();
@@ -35,26 +35,25 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       img.onerror = () => resolve();
     });
 
-    // 3. Task: Preload intro video metadata
-    const videoPromise = new Promise<void>((resolve) => {
-      const vid = document.createElement('video');
-      vid.preload = 'metadata';
-      vid.src = asset('/videos/intro-light-loop.mp4');
-      vid.onloadedmetadata = () => resolve();
-      vid.onerror = () => resolve();
-      setTimeout(() => resolve(), 2800);
+    // 3. Task: Preload intro poster image (fast first paint even on slow networks)
+    const posterPromise = new Promise<void>((resolve) => {
+      const img = new Image();
+      img.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/130837c4-0244-4f37-9c61-8d801d93fd29.jpg';
+      img.onload = () => resolve();
+      img.onerror = () => resolve();
+      setTimeout(() => resolve(), 1500);
     });
 
     fontPromise.then(() => {
-      if (isMounted) targetProgress = Math.max(targetProgress, 35);
+      if (isMounted) targetProgress = Math.max(targetProgress, 40);
     });
 
     logoPromise.then(() => {
-      if (isMounted) targetProgress = Math.max(targetProgress, 65);
+      if (isMounted) targetProgress = Math.max(targetProgress, 70);
     });
 
-    videoPromise.then(() => {
-      if (isMounted) targetProgress = Math.max(targetProgress, 95);
+    posterPromise.then(() => {
+      if (isMounted) targetProgress = Math.max(targetProgress, 96);
     });
 
     const interval = setInterval(() => {
