@@ -29,8 +29,12 @@ const asset = (p: string) => {
   return `${base}${p.startsWith('/') ? p : '/' + p}`;
 };
 
+const FLYTHROUGH_DESKTOP_URL = asset('/videos/flythrough-desktop.mp4');
+const FLYTHROUGH_MOBILE_URL = asset('/videos/flythrough-mobile.mp4');
 const VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260821_114821_a8ca298f-be2c-4613-a4dd-51b69e16bbde.mp4';
+  typeof window !== 'undefined' && window.innerWidth <= 768
+    ? FLYTHROUGH_MOBILE_URL
+    : FLYTHROUGH_DESKTOP_URL;
 
 const INTRO_VIDEO_URL = asset('/videos/intro-light-loop.mp4');
 
