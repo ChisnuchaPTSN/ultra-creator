@@ -921,7 +921,7 @@ export default function App() {
 
           {/* 4) UPPER LAYER: Intro Light Matrix Hero (Active during p: 0.0 -> 0.16) */}
           <div
-            className="absolute inset-0 z-20 flex flex-col items-center justify-start pt-24 sm:justify-center sm:pt-0"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-start pt-[18vh] sm:justify-center sm:pt-0"
             style={{
               opacity: introLayerOpacity,
               visibility: introLayerOpacity > 0 ? 'visible' : 'hidden',
