@@ -1458,6 +1458,114 @@ html[lang="zh"] .eyebrow {
   font-size: 12px;
 }
 
+/* Floating LINE OA Button */
+.floating-line-btn {
+  position: fixed;
+  left: 24px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 15px 6px 7px;
+  border-radius: 9999px;
+  text-decoration: none;
+  color: #f5f3f7;
+  background: linear-gradient(135deg, rgba(41, 16, 45, 0.88) 0%, rgba(20, 6, 24, 0.94) 100%);
+  border: 1px solid rgba(240, 215, 255, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(192, 132, 252, 0.16);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.floating-line-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(232, 121, 249, 0.55);
+  background: linear-gradient(135deg, rgba(58, 22, 65, 0.94) 0%, rgba(28, 9, 34, 0.96) 100%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(232, 121, 249, 0.3);
+}
+
+.floating-line-badge {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #06c755 0%, #05a847 100%);
+  box-shadow: 0 0 14px rgba(6, 199, 85, 0.45);
+  flex-shrink: 0;
+}
+
+.floating-line-ping {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(6, 199, 85, 0.65);
+  animation: floating-line-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes floating-line-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.floating-line-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.floating-line-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.floating-line-sub {
+  font-family: 'Prompt', sans-serif;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #86efac;
+}
+
+@media (max-width: 768px) {
+  .motion-toggle {
+    right: 14px;
+    bottom: 16px;
+    padding: 8px 13px;
+    font-size: 10.5px;
+    gap: 7px;
+  }
+  .floating-line-btn {
+    left: 14px;
+    bottom: 16px;
+    padding: 5px 12px 5px 6px;
+    gap: 8px;
+  }
+  .floating-line-badge {
+    width: 28px;
+    height: 28px;
+  }
+  .floating-line-title {
+    font-size: 11px;
+  }
+  .floating-line-sub {
+    display: none;
+  }
+}
+
 /* Project Detail Dialog Modal */
 .project-dialog {
   position: fixed;

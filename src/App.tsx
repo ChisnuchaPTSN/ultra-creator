@@ -11,6 +11,7 @@ import ProjectDialog from './components/ProjectDialog';
 import VideoDialog from './components/VideoDialog';
 import FireflyCursor from './components/FireflyCursor';
 import Preloader from './components/Preloader';
+import FloatingLineButton from './components/FloatingLineButton';
 import ServicesPage from './pages/ServicesPage';
 import ArticlesPage from './pages/ArticlesPage';
 import ContactPage from './pages/ContactPage';
@@ -1264,6 +1265,9 @@ export default function App() {
         </main>
       )}
 
+      {/* FLOATING LINE OA BUTTON */}
+      <FloatingLineButton lang={lang} />
+
       {/* FLOATING MOTION TOGGLE CONTROL */}
       <button
         className="motion-toggle"
@@ -1282,7 +1286,7 @@ export default function App() {
       <FireflyCursor enabled={motion && !project && !clip} />
 
       {/* CINEMATIC PRELOADER SCREEN */}
-      <Preloader onComplete={() => setIsSiteLoaded(true)} lang={lang} />
+      <Preloader onComplete={() => setIsSiteLoaded(true)} />
     </div>
   );
 }
