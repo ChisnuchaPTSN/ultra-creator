@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ArrowDown, ChevronUp, ChevronDown, Globe, Check, Info, X, Eye, Film } from 'lucide-react';
+import { ArrowRight, ArrowDown, ChevronUp, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
 import { useVideoScrub } from './useVideoScrub';
 import Story from './components/Story';
 import Creators from './components/Creators';
@@ -912,16 +912,13 @@ export default function App() {
                 visibility: s3Opacity > 0 ? 'visible' : 'hidden',
               }}
             >
-              <div className="max-w-2xl text-left drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+              <div className="max-w-2xl text-left drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
                 <Stagger visible={s3Opacity > 0.3} delayMs={0}>
-                  <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-300/30 backdrop-blur-md mb-4 shadow-lg shadow-purple-950/40">
-                    <span className="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse" />
-                    <p className="text-purple-200 text-xs sm:text-sm tracking-[0.2em] font-medium uppercase">
-                      {t.flythrough.s3Eyebrow}
-                    </p>
-                  </div>
+                  <p className="text-purple-200/90 text-xs sm:text-sm tracking-[0.22em] font-medium uppercase mb-3">
+                    {t.flythrough.s3Eyebrow}
+                  </p>
                   <h2
-                    className="font-['Prompt'] font-light text-white leading-[1.25] mb-8 supertext-title"
+                    className="font-['Prompt'] font-light text-white leading-[1.25] mb-10 supertext-title"
                     style={{
                       fontSize: 'clamp(1.6rem, 3.2vw, 2.8rem)',
                       textShadow: '0 2px 24px rgba(0, 0, 0, 0.95), 0 0 35px rgba(25, 8, 30, 0.9)',
@@ -931,37 +928,49 @@ export default function App() {
                   </h2>
                 </Stagger>
 
-                {/* Enhanced Statistics Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                {/* Open Statistics Layout (No Card Background) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
                   <Stagger visible={s3Opacity > 0.3} delayMs={100}>
-                    <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-purple-900/35 via-purple-950/25 to-[#1c0822]/40 border border-purple-300/20 backdrop-blur-xl shadow-2xl shadow-black/60 hover:border-purple-300/40 transition-all duration-300 group">
-                      <div className="w-12 h-12 rounded-2xl bg-purple-500/25 border border-purple-300/30 flex items-center justify-center shrink-0 mb-4 shadow-lg shadow-purple-950/60 group-hover:scale-110 transition-transform">
-                        <Eye className="w-6 h-6 text-purple-200" />
-                      </div>
-                      <p className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight font-variant-numeric tabular-nums bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent">
+                    <div className="group border-l border-purple-300/35 pl-5 sm:pl-6">
+                      <p
+                        className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight font-variant-numeric tabular-nums bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent"
+                        style={{ filter: 'drop-shadow(0 2px 18px rgba(0, 0, 0, 0.85))' }}
+                      >
                         <StatCounter target={200000000} suffix="+" active={s3Opacity > 0.3} />
                       </p>
-                      <p className="text-sm sm:text-base text-purple-200 font-medium mt-2">
+                      <p
+                        className="text-sm sm:text-base text-purple-100 font-medium mt-2.5"
+                        style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}
+                      >
                         {t.flythrough.s3ViewsLabel}
                       </p>
-                      <p className="text-xs text-purple-200/60 mt-1 leading-relaxed">
+                      <p
+                        className="text-xs text-purple-200/75 mt-1 leading-relaxed"
+                        style={{ textShadow: '0 1px 10px rgba(0, 0, 0, 0.9)' }}
+                      >
                         {t.flythrough.s3ViewsSub}
                       </p>
                     </div>
                   </Stagger>
 
                   <Stagger visible={s3Opacity > 0.3} delayMs={200}>
-                    <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-purple-900/35 via-purple-950/25 to-[#1c0822]/40 border border-purple-300/20 backdrop-blur-xl shadow-2xl shadow-black/60 hover:border-purple-300/40 transition-all duration-300 group">
-                      <div className="w-12 h-12 rounded-2xl bg-purple-500/25 border border-purple-300/30 flex items-center justify-center shrink-0 mb-4 shadow-lg shadow-purple-950/60 group-hover:scale-110 transition-transform">
-                        <Film className="w-6 h-6 text-purple-200" />
-                      </div>
-                      <p className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight font-variant-numeric tabular-nums bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent">
+                    <div className="group border-l border-purple-300/35 pl-5 sm:pl-6">
+                      <p
+                        className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight font-variant-numeric tabular-nums bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent"
+                        style={{ filter: 'drop-shadow(0 2px 18px rgba(0, 0, 0, 0.85))' }}
+                      >
                         <StatCounter target={2000} suffix="+" active={s3Opacity > 0.3} />
                       </p>
-                      <p className="text-sm sm:text-base text-purple-200 font-medium mt-2">
+                      <p
+                        className="text-sm sm:text-base text-purple-100 font-medium mt-2.5"
+                        style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}
+                      >
                         {t.flythrough.s3VideosLabel}
                       </p>
-                      <p className="text-xs text-purple-200/60 mt-1 leading-relaxed">
+                      <p
+                        className="text-xs text-purple-200/75 mt-1 leading-relaxed"
+                        style={{ textShadow: '0 1px 10px rgba(0, 0, 0, 0.9)' }}
+                      >
                         {t.flythrough.s3VideosSub}
                       </p>
                     </div>
