@@ -2568,7 +2568,7 @@ html[lang="zh"] .eyebrow {
 }
 
 /* ========================================================================= */
-/* PERFORMANCE OPTIMIZATIONS (Offscreen paint skip & smooth mobile GPU)      */
+/* PERFORMANCE OPTIMIZATIONS (Offscreen paint skip)                          */
 /* ========================================================================= */
 .portfolio-showcase-section,
 .creators-section,
@@ -2578,24 +2578,6 @@ html[lang="zh"] .eyebrow {
 .collective {
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
-}
-
-@media (max-width: 768px) {
-  .testimonial-card,
-  .creator-card,
-  .platform-stat-card {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  .testimonial-card {
-    background: linear-gradient(145deg, rgba(38, 14, 42, 0.96) 0%, rgba(18, 6, 20, 0.99) 100%);
-  }
-  .creator-card {
-    background: linear-gradient(135deg, rgba(46, 18, 50, 0.96) 0%, rgba(22, 8, 25, 0.99) 100%);
-  }
-  .platform-stat-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 240, 252, 0.94) 100%);
-  }
 }
 
 

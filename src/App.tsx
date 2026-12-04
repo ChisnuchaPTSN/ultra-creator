@@ -51,32 +51,6 @@ const NAV_LINKS = [
 
 const HERO_BRAND_LOGOS = BRAND_LOGOS;
 
-function detectPerformanceProfile() {
-  if (typeof window === 'undefined') {
-    return { liteMode: false, slowNetwork: false };
-  }
-  const nav = navigator as any;
-  const conn = nav.connection || nav.mozConnection || nav.webkitConnection;
-  const saveData = Boolean(conn?.saveData);
-  const effectiveType = conn?.effectiveType || '';
-  const slowNetwork =
-    saveData ||
-    effectiveType === 'slow-2g' ||
-    effectiveType === '2g' ||
-    effectiveType === '3g';
-  const isMobile =
-    window.innerWidth < 768 ||
-    (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024);
-  const lowMemory = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4;
-  const lowCpu = typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  return {
-    liteMode: isMobile || slowNetwork || lowMemory || lowCpu || reducedMotion,
-    slowNetwork,
-  };
-}
-
 function StatCounter({ target, suffix = '', duration = 1800, active }: { target: number; suffix?: string; duration?: number; active: boolean }) {
   const [value, setValue] = useState(0);
   const started = React.useRef(false);
@@ -136,25 +110,13 @@ function Stagger({ visible, delayMs = 0, children, className = '', style }: Stag
 }
 
 export default function App() {
-  const [perfProfile, setPerfProfile] = useState(detectPerformanceProfile);
   const [motion, setMotion] = useState(true);
 
-  useEffect(() => {
-    const update = () => setPerfProfile(detectPerformanceProfile());
-    window.addEventListener('resize', update);
-    const conn = (navigator as any).connection;
-    conn?.addEventListener?.('change', update);
-    return () => {
-      window.removeEventListener('resize', update);
-      conn?.removeEventListener?.('change', update);
-    };
-  }, []);
-
-  // Video scrubber only runs full WebCodecs / FrameBank mode on capable desktop + good connection
+  // Video scrubber configured with scrubRange [0.16, 1.0] for seamless in-place portal transition
   const { containerRef, videoRef, canvasRef, scrollProgress, canvasLive } = useVideoScrub(
     VIDEO_URL,
     [0.16, 1.0],
-    !perfProfile.liteMode && motion
+    motion
   );
 
   const introVideoRef = React.useRef<HTMLVideoElement | null>(null);
@@ -423,8 +385,9 @@ export default function App() {
   // Gentle, filmic push-in ("ให้ไม่ต้องซูมเข้าไปมาก") - max 1.18x
   const introZoom = 1 + introP * 0.18;
 
-  // Intro text gently dissolves and glides upward (GPU-only opacity & transform, no per-frame blur)
+  // Intro text gently dissolves and glides upward with soft optical blur
   const introContentOpacity = p < 0.03 ? 1 : Math.max(0, 1 - (p - 0.03) / 0.07);
+  const introTextBlur = p < 0.03 ? 0 : Math.min(8, (p - 0.03) * 35);
   const introTextLift = introP * -28;
 
   // Organic Ink Vignette Transition
@@ -432,6 +395,7 @@ export default function App() {
   const inkEased = inkT < 0.5 ? 2 * inkT * inkT : 1 - Math.pow(-2 * inkT + 2, 2) / 2;
   const inkRadius = Math.max(0, 85 * (1 - inkEased));
   const inkCenterDarkness = Math.min(1, Math.max(0, (inkT - 0.35) / 0.65));
+  const inkBlur = Math.min(16, inkT * 16);
   const inkOpacity = Math.min(1, inkT * 1.15);
 
   // Check if deep-linked to section 2 directly via URL query
@@ -447,6 +411,7 @@ export default function App() {
   const flythroughInkT = Math.min(1, fp / 0.08);
   const flythroughInkOpacity = isSectionS2Query ? 0 : Math.max(0, 1 - flythroughInkT);
   const flythroughInkRadius = flythroughInkT * 100;
+  const flythroughInkBlur = (1 - flythroughInkT) * 12;
 
   // Staggered Sequential Reveal for Section 1
   // 1. Eyebrow Tag enters at fp: 0.015 -> 0.065
@@ -674,56 +639,29 @@ export default function App() {
       {/* UNIFIED CINEMATIC HERO (Single Sticky Viewport: Only on Home Page)        */}
       {/* ========================================================================= */}
       {currentPage === 'home' && (
-      <div
-        ref={containerRef}
-        id="home"
-        className={`relative w-full bg-[#100412] ${perfProfile.liteMode ? 'h-[360vh]' : 'h-[620vh]'}`}
-      >
-        {/* Unified Sticky Viewport: Remains permanently at top:0 during scroll */}
+      <div ref={containerRef} id="home" className="relative h-[620vh] w-full bg-[#100412]">
+        {/* Unified Sticky Viewport: Remains permanently at top:0 during entire 520vh scroll */}
         <div className="sticky top-0 w-full h-screen overflow-hidden">
-          {/* 1) LOWER LAYER: Desktop Video Scrubbing OR Smooth GPU Atmospheric Backdrop on Mobile/Slow Net */}
-          {!perfProfile.liteMode && motion ? (
-            <>
-              <video
-                ref={videoRef}
-                src={VIDEO_URL}
-                className="absolute inset-0 w-full h-full object-cover"
-                muted
-                playsInline
-                preload="auto"
-                aria-hidden="true"
-              />
+          {/* 1) LOWER LAYER: Fly-Through Video Background & Canvas */}
+          <video
+            ref={videoRef}
+            src={VIDEO_URL}
+            className="absolute inset-0 w-full h-full object-cover"
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
 
-              <canvas
-                ref={canvasRef}
-                width={1920}
-                height={1080}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none ${
-                  canvasLive ? 'opacity-100' : 'opacity-0'
-                }`}
-                aria-hidden="true"
-              />
-            </>
-          ) : (
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(circle at 75% 22%, rgba(232, 121, 249, 0.22) 0%, transparent 55%), radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 55%), linear-gradient(160deg, #f8f2fc 0%, #ede0f6 52%, #dfd0ec 100%)',
-                  transform: `scale(${1 + fp * 0.06}) translateZ(0)`,
-                }}
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  opacity: Math.max(0, Math.min(1, (fp - 0.5) / 0.16)),
-                  background:
-                    'radial-gradient(circle at 28% 35%, rgba(147, 51, 234, 0.34) 0%, transparent 58%), radial-gradient(circle at 80% 75%, rgba(217, 70, 239, 0.18) 0%, transparent 55%), linear-gradient(180deg, #1b0720 0%, #0d0210 100%)',
-                }}
-              />
-            </div>
-          )}
+          <canvas
+            ref={canvasRef}
+            width={1920}
+            height={1080}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none ${
+              canvasLive ? 'opacity-100' : 'opacity-0'
+            }`}
+            aria-hidden="true"
+          />
 
           {/* 2) FLY-THROUGH SEQUENTIAL TEXT OVERLAYS */}
           <div className="absolute inset-0 pointer-events-none z-10">
@@ -962,12 +900,14 @@ export default function App() {
             </section>
           </div>
 
-          {/* 3) ORGANIC INK PARTING OVERLAY (GPU opacity/gradient only, no full-screen blur) */}
+          {/* 3) ORGANIC INK PARTING OVERLAY (Unveils flythrough from center outwards) */}
           <div
             className="absolute inset-0 pointer-events-none transition-opacity duration-150 z-15"
             style={{
               opacity: flythroughInkOpacity,
               background: `radial-gradient(circle at 50% 50%, transparent ${flythroughInkRadius}%, rgba(16, 4, 18, 0.98) 100%)`,
+              backdropFilter: `blur(${flythroughInkBlur}px)`,
+              WebkitBackdropFilter: `blur(${flythroughInkBlur}px)`,
             }}
             aria-hidden="true"
           />
@@ -982,34 +922,22 @@ export default function App() {
               transition: 'opacity 0.2s ease-out',
             }}
           >
-            {/* Background Looping Light-Painting Video (falls back to poster on slow net or reduced motion) */}
-            {perfProfile.slowNetwork || !motion ? (
-              <img
-                src={INTRO_POSTER_URL}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover origin-center will-change-transform pointer-events-none"
-                style={{
-                  transform: `scale(${introZoom}) translateZ(0)`,
-                }}
-              />
-            ) : (
-              <video
-                ref={introVideoRef}
-                src={INTRO_VIDEO_URL}
-                poster={INTRO_POSTER_URL}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload={perfProfile.liteMode ? 'metadata' : 'auto'}
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover origin-center will-change-transform pointer-events-none"
-                style={{
-                  transform: `scale(${introZoom}) translateZ(0)`,
-                }}
-              />
-            )}
+            {/* Background Looping Light-Painting Video */}
+            <video
+              ref={introVideoRef}
+              src={INTRO_VIDEO_URL}
+              poster={INTRO_POSTER_URL}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover origin-center will-change-transform pointer-events-none"
+              style={{
+                transform: `scale(${introZoom})`,
+              }}
+            />
 
             {/* Atmospheric Ambient Veil */}
             <div className="intro-veil" />
@@ -1019,7 +947,8 @@ export default function App() {
               className="relative z-10 max-w-5xl px-6 text-center flex flex-col items-center select-none will-change-transform"
               style={{
                 opacity: introContentOpacity,
-                transform: `translate3d(0, ${introTextLift}px, 0) scale(${1 + introP * 0.03})`,
+                transform: `translateY(${introTextLift}px) scale(${1 + introP * 0.03})`,
+                filter: `blur(${introTextBlur}px)`,
                 pointerEvents: introContentOpacity > 0.1 ? 'auto' : 'none',
                 visibility: introContentOpacity > 0 ? 'visible' : 'hidden',
                 transition: 'opacity 0.15s ease-out',
@@ -1101,12 +1030,14 @@ export default function App() {
               </div>
             </div>
 
-            {/* Organic Ink Vignette: Pools from perimeter inward without expensive full-screen blur */}
+            {/* Organic Ink Vignette: Pools from perimeter inward to center flare */}
             <div
               className="absolute inset-0 pointer-events-none transition-opacity duration-150 z-20"
               style={{
                 opacity: inkOpacity,
                 background: `radial-gradient(circle at 50% 50%, rgba(16, 4, 18, ${inkCenterDarkness}) ${inkRadius}%, rgba(16, 4, 18, 0.98) 100%)`,
+                backdropFilter: `blur(${inkBlur}px)`,
+                WebkitBackdropFilter: `blur(${inkBlur}px)`,
               }}
               aria-hidden="true"
             />
