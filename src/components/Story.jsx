@@ -2,11 +2,23 @@ import React from 'react';
 import { Eye, Film, Sparkles } from 'lucide-react';
 import { BRAND_LOGOS } from '../brandLogos';
 
-// 26 Brand partners arranged cleanly in 4 staggered floating rows (7, 6, 7, 6)
-const row1Logos = BRAND_LOGOS.slice(0, 7);
-const row2Logos = BRAND_LOGOS.slice(7, 13);
-const row3Logos = BRAND_LOGOS.slice(13, 20);
-const row4Logos = BRAND_LOGOS.slice(20, 26);
+// 26 Brand partners arranged cleanly in 4 staggered floating rows (7, 6, 7, 6) on desktop
+const desktopRows = [
+  { items: BRAND_LOGOS.slice(0, 7), rowClass: 'row-seven', offset: 0 },
+  { items: BRAND_LOGOS.slice(7, 13), rowClass: 'row-six', offset: 0.6 },
+  { items: BRAND_LOGOS.slice(13, 20), rowClass: 'row-seven', offset: 1.1 },
+  { items: BRAND_LOGOS.slice(20, 26), rowClass: 'row-six', offset: 1.6 },
+];
+
+// On mobile, arrange cleanly in staggered 4 / 5 rows (4, 5, 4, 5, 4, 4) with no awkward 1-logo orphan
+const mobileRows = [
+  { items: BRAND_LOGOS.slice(0, 4), rowClass: 'row-four', offset: 0 },
+  { items: BRAND_LOGOS.slice(4, 9), rowClass: 'row-five', offset: 0.4 },
+  { items: BRAND_LOGOS.slice(9, 13), rowClass: 'row-four', offset: 0.8 },
+  { items: BRAND_LOGOS.slice(13, 18), rowClass: 'row-five', offset: 1.2 },
+  { items: BRAND_LOGOS.slice(18, 22), rowClass: 'row-four', offset: 1.6 },
+  { items: BRAND_LOGOS.slice(22, 26), rowClass: 'row-four', offset: 2.0 },
+];
 
 export default function Story({ t }) {
   const p = t?.portfolio;
@@ -34,13 +46,6 @@ export default function Story({ t }) {
     },
   ];
 
-  const rows = [
-    { items: row1Logos, rowClass: 'row-seven', offset: 0 },
-    { items: row2Logos, rowClass: 'row-six', offset: 0.6 },
-    { items: row3Logos, rowClass: 'row-seven', offset: 1.1 },
-    { items: row4Logos, rowClass: 'row-six', offset: 1.6 },
-  ];
-
   return (
     <section className="portfolio-showcase-section section" id="story" aria-labelledby="portfolio-title">
       <div className="portfolio-showcase-container">
@@ -62,8 +67,9 @@ export default function Story({ t }) {
         <div className="portfolio-equal-grid">
           {/* Left Side: Floating Brand Logos */}
           <div className="portfolio-floating-brands-side">
-            <div className="floating-logos-canvas" aria-label="โลโก้แบรนด์พาร์ทเนอร์">
-              {rows.map((r, rIdx) => (
+            {/* Desktop Rows (7, 6, 7, 6) */}
+            <div className="floating-logos-canvas floating-logos-desktop" aria-label="โลโก้แบรนด์พาร์ทเนอร์">
+              {desktopRows.map((r, rIdx) => (
                 <div key={rIdx} className={`floating-logos-row ${r.rowClass}`}>
                   {r.items.map((brand, idx) => (
                     <div
@@ -71,6 +77,32 @@ export default function Story({ t }) {
                       className="floating-brand-image-card group"
                       style={{
                         animationDelay: `${r.offset + idx * 0.35}s`,
+                        animationDuration: `${3.5 + (idx % 3) * 0.65}s`,
+                      }}
+                      title={brand.name}
+                    >
+                      <img
+                        src={brand.logo}
+                        alt={brand.name}
+                        className="floating-brand-logo-img"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Mobile Rows (4, 5, 4, 5, 4, 4) */}
+            <div className="floating-logos-canvas floating-logos-mobile" aria-label="โลโก้แบรนด์พาร์ทเนอร์">
+              {mobileRows.map((r, rIdx) => (
+                <div key={rIdx} className={`floating-logos-row ${r.rowClass}`}>
+                  {r.items.map((brand, idx) => (
+                    <div
+                      key={brand.id}
+                      className="floating-brand-image-card group"
+                      style={{
+                        animationDelay: `${r.offset + idx * 0.3}s`,
                         animationDuration: `${3.5 + (idx % 3) * 0.65}s`,
                       }}
                       title={brand.name}

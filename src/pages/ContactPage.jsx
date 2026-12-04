@@ -64,9 +64,9 @@ export default function ContactPage({ t, lang }) {
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
         <p className="eyebrow block mb-4">{cp?.eyebrow || '03 / ติดต่อเรา · CONTACT US'}</p>
-        <h1 className="font-['Prompt',sans-serif] text-xl sm:text-3xl md:text-5xl font-light text-white tracking-wide leading-tight mb-4 supertext-title heading-fade-up">
+        <h1 className="page-hero-title font-['Prompt',sans-serif] font-light text-white mb-4 supertext-title heading-fade-up">
           {cp?.title}{' '}
-          <br className="sm:hidden" />
+          <br />
           <span className="supertext-em">{cp?.titleEm || 'ในโลก Social'}</span>
         </h1>
         <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light">

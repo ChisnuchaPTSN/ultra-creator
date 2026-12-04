@@ -281,44 +281,27 @@ export default function Work({ onSelect, onOpen, motion = true, t }) {
                     </div>
 
                     <div className="testimonial-video-caption">
-                      <span className="testimonial-video-views">{item.stat}</span>
                       <span className="testimonial-video-tip">{ts?.clickToWatch || 'กดเพื่อดูคลิปรีวิว ↗'}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* 2. Right/Secondary: Client Info, Verified Badge, Quote & Stats */}
+                {/* 2. Right/Secondary: Client Info & Quote */}
                 <div className="testimonial-info-col">
                   <div className="testimonial-header-tag">
                     <span className="testimonial-pill-tag">{ts?.spotlight || 'PARTNER SPOTLIGHT'}</span>
-                    <span className="testimonial-status-verified">
-                      <svg className="w-3.5 h-3.5 text-purple-300 inline mr-1" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                      </svg>
-                      {ts?.verified || 'Verified Creator Collaboration'}
-                    </span>
                   </div>
 
                   <h3 className="testimonial-name">{item.name}</h3>
                   <p className="testimonial-role">{item.role}</p>
-                  <p className="testimonial-channel">{item.channel}</p>
 
                   <blockquote className="testimonial-quote">
                     {item.quote}
                   </blockquote>
-
-                  <div className="testimonial-metrics-box">
-                    <div className="metric-pill">
-                      <span className="metric-dot" />
-                      <span className="metric-text">{item.metric}</span>
-                    </div>
-                    <span className="metric-sub">{item.stat}</span>
-                  </div>
                 </div>
               </div>
 
               <div className="testimonial-card-foot">
-                <span>{ts?.footerLabel || 'ความประทับใจจากพาร์ทเนอร์'}</span>
                 <span>0{i + 1} / 0{activeTestimonials.length}</span>
               </div>
             </article>

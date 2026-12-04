@@ -12,9 +12,8 @@ export default function Collective({ t }) {
   const c = t?.collectiveSec;
   return (
     <section className="collective section" id="collective" aria-labelledby="collective-title">
-      {/* 05 / One Team, Complete Production */}
+      {/* Collective Intro */}
       <div className="collective-intro" data-reveal>
-        <p className="eyebrow">{c?.eyebrow || '05 / ทีมเดียว ดูแลครบ'}</p>
         <h2 id="collective-title" className="supertext-title heading-fade-up">
           {c?.title || 'เรื่องของคุณ'}<br />
           <em className="supertext-em">{c?.titleEm || 'ให้ทีมเราดูแล'}</em>

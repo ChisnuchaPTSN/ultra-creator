@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ArrowDown, ChevronUp, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
 import { useVideoScrub } from './useVideoScrub';
 import Story from './components/Story';
 import Creators from './components/Creators';
@@ -237,6 +237,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navMounted, setNavMounted] = useState(false);
   const [isPastHero, setIsPastHero] = useState(false);
+  const [hasReachedPortfolio, setHasReachedPortfolio] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
 
   // Modal and motion states for the restored website sections
@@ -333,6 +334,14 @@ export default function App() {
 
       setIsPastHero(scrollY >= threshold * 0.98);
 
+      const storyEl = document.querySelector('#story');
+      if (storyEl) {
+        const storyRect = storyEl.getBoundingClientRect();
+        setHasReachedPortfolio(storyRect.top <= window.innerHeight * 0.92);
+      } else {
+        setHasReachedPortfolio(scrollY >= threshold * 0.96);
+      }
+
       if (scrollY < threshold * 0.95) {
         setActiveSection('home');
         return;
@@ -418,8 +427,6 @@ export default function App() {
   const s1H1aP = Math.max(0, Math.min(1, (fp - 0.045) / 0.055));
   // 3. Headline Line 2 "เป็นคอนเทนต์ที่สะกดทุกสายตา" enters at fp: 0.075 -> 0.13
   const s1H1bP = Math.max(0, Math.min(1, (fp - 0.075) / 0.055));
-  // 4. Circle Action Button enters at fp: 0.105 -> 0.16
-  const s1BtnP = Math.max(0, Math.min(1, (fp - 0.105) / 0.055));
   // Section 1 Exit transition towards Section 2
   const s1Exit = isSectionS2Query ? 0 : (fp < 0.20 ? 1 : Math.max(0, 1 - (fp - 0.20) / 0.08));
 
@@ -443,17 +450,6 @@ export default function App() {
   const effectiveIsPastHero = isSubpage || isPastHero;
   const isWhite = isSubpage || isIntro || fp > 0.55 || isPastHero;
   const currentNavColor = isSubpage ? '#ffffff' : isWhite ? '#ffffff' : DARK;
-
-  const scrollToFlythrough = (targetFp: number) => {
-    const container = containerRef.current;
-    if (!container) return;
-    const scrollSpan = container.offsetHeight - window.innerHeight;
-    const targetP = 0.16 + targetFp * 0.84;
-    window.scrollTo({
-      top: targetP * scrollSpan,
-      behavior: 'smooth',
-    });
-  };
 
   const handleNavClick = (e: React.MouseEvent<HTMLElement>, id: string) => {
     e.preventDefault();
@@ -536,27 +532,8 @@ export default function App() {
           })}
         </div>
 
-        {/* Mobile Left: Hamburger + Brand Logo (<lg) */}
+        {/* Mobile Left: Brand Logo (<lg) */}
         <div className="lg:hidden flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            className="flex flex-col justify-center items-start gap-[5px] p-2 -ml-2 cursor-pointer focus:outline-none"
-            aria-label="เปิดเมนู"
-          >
-            <span
-              className="w-6 h-[2px] transition-colors duration-500"
-              style={{ backgroundColor: currentNavColor }}
-            />
-            <span
-              className="w-6 h-[2px] transition-colors duration-500"
-              style={{ backgroundColor: currentNavColor }}
-            />
-            <span
-              className="w-4 h-[2px] transition-colors duration-500"
-              style={{ backgroundColor: currentNavColor }}
-            />
-          </button>
           <button
             type="button"
             onClick={() => navigateTo('home')}
@@ -571,7 +548,7 @@ export default function App() {
           </button>
         </div>
 
-        {/* Right Cluster: Language Switcher & Menu */}
+        {/* Right Cluster: Language Switcher & Mobile Hamburger */}
         <div
           className="flex items-center gap-3 sm:gap-5"
           style={{
@@ -581,7 +558,7 @@ export default function App() {
               'color 500ms, opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) 500ms, transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 500ms',
           }}
         >
-          {/* Language Switcher Dropdown (Replaces "บริการ" as requested) */}
+          {/* Language Switcher Dropdown */}
           <div className="relative" ref={langMenuRef}>
             <button
               type="button"
@@ -642,21 +619,26 @@ export default function App() {
             )}
           </div>
 
-          {/* MENU button for mobile / label for desktop */}
+          {/* Mobile Hamburger Icon (Replaces "เมนู" text on small screens, hidden on desktop) */}
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="lg:hidden text-xs tracking-[0.15em] font-medium hover:opacity-70 transition-colors duration-500 cursor-pointer"
-            style={{ color: currentNavColor }}
+            className="lg:hidden flex flex-col justify-center items-end gap-[5px] p-2 -mr-2 cursor-pointer focus:outline-none bg-transparent border-0"
+            aria-label="เปิดเมนู"
           >
-            {t.nav.menu}
+            <span
+              className="w-6 h-[2px] transition-colors duration-500 rounded-full"
+              style={{ backgroundColor: currentNavColor }}
+            />
+            <span
+              className="w-6 h-[2px] transition-colors duration-500 rounded-full"
+              style={{ backgroundColor: currentNavColor }}
+            />
+            <span
+              className="w-4 h-[2px] transition-colors duration-500 rounded-full"
+              style={{ backgroundColor: currentNavColor }}
+            />
           </button>
-          <span
-            className="hidden lg:inline text-xs tracking-[0.15em] font-medium transition-colors duration-500 select-none"
-            style={{ color: currentNavColor }}
-          >
-            {t.nav.menu}
-          </span>
         </div>
       </nav>
 
@@ -759,26 +741,6 @@ export default function App() {
                   </p>
                 </div>
               </div>
-
-              {/* 4. Bottom-right 48px circle button */}
-              <div
-                className="absolute bottom-12 right-6 sm:right-8 md:right-12"
-                style={{
-                  opacity: s1BtnP,
-                  transform: `scale(${0.85 + s1BtnP * 0.15}) translateY(${(1 - s1BtnP) * 16}px)`,
-                  transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out',
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => scrollToFlythrough(0.45)}
-                  className="w-12 h-12 rounded-full border flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer shadow-sm"
-                  style={{ borderColor: `${DARK}80` }}
-                  aria-label="เลื่อนดูส่วนถัดไป"
-                >
-                  <ArrowRight size={18} style={{ color: DARK }} />
-                </button>
-              </div>
             </section>
 
             {/* SECTION 2 (center): 3 Platform Cards (Single column on mobile, 3 cols on desktop) */}
@@ -863,41 +825,6 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                </Stagger>
-              </div>
-
-              {/* Right column: ArrowDown, 3 dots, ChevronUp */}
-              <div className="absolute bottom-16 right-6 sm:right-8 md:right-12 flex flex-col items-center gap-4">
-                <Stagger visible={s2Opacity > 0.3} delayMs={200}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToFlythrough(0.85)}
-                    className="w-12 h-12 rounded-full border flex items-center justify-center hover:opacity-70 transition-opacity cursor-pointer"
-                    style={{ borderColor: `${DARK}66` }}
-                    aria-label="เลื่อนดูส่วนถัดไป"
-                  >
-                    <ArrowDown size={18} style={{ color: DARK }} />
-                  </button>
-                </Stagger>
-
-                <Stagger visible={s2Opacity > 0.3} delayMs={350}>
-                  <div className="flex flex-col items-center gap-2 mt-4">
-                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: DARK }} />
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: `${DARK}66` }} />
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: `${DARK}66` }} />
-                  </div>
-                </Stagger>
-
-                <Stagger visible={s2Opacity > 0.3} delayMs={500}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToFlythrough(0.0)}
-                    className="w-10 h-10 rounded-full border flex items-center justify-center mt-2 hover:opacity-70 transition-opacity cursor-pointer"
-                    style={{ borderColor: `${DARK}4D` }}
-                    aria-label="กลับสู่ด้านบน"
-                  >
-                    <ChevronUp size={16} style={{ color: `${DARK}CC` }} />
-                  </button>
                 </Stagger>
               </div>
             </section>
@@ -1272,6 +1199,19 @@ export default function App() {
           <ContactPage t={t} lang={lang} />
           <Collective t={t} />
         </main>
+      )}
+
+      {/* BOTTOM SCROLL INDICATOR (Visible during Hero & Flythrough, hides at 01 / Portfolio) */}
+      {currentPage === 'home' && isSiteLoaded && !hasReachedPortfolio && (
+        <div
+          className={`hero-scroll-indicator ${isWhite ? 'is-dark-bg' : 'is-light-bg'}`}
+          aria-hidden="true"
+        >
+          <span className="hero-scroll-label">SCROLL</span>
+          <span className="hero-scroll-arrows">
+            <ChevronDown size={15} strokeWidth={2.2} />
+          </span>
+        </div>
       )}
 
       {/* FLOATING LINE OA BUTTON */}

@@ -104,9 +104,9 @@ export default function ArticlesPage({ t, lang }) {
       {/* Header featuring Image 2 reference quote and style */}
       <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
         <p className="eyebrow block mb-4">{ap?.eyebrow || '02 / บทความและกลยุทธ์คอนเทนต์'}</p>
-        <h1 className="font-['Prompt',sans-serif] text-xl sm:text-3xl md:text-5xl font-light text-white tracking-wide leading-tight mb-4 supertext-title heading-fade-up">
+        <h1 className="page-hero-title font-['Prompt',sans-serif] font-light text-white mb-4 supertext-title heading-fade-up">
           {ap?.title}{' '}
-          <br className="sm:hidden" />
+          <br />
           <span className="supertext-em">{ap?.titleEm || 'ให้ทีมเราดูแล'}</span>
         </h1>
         <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light mb-6">
