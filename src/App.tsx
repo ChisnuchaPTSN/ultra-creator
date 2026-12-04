@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ArrowDown, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Globe, Check, Info, X } from 'lucide-react';
 import { useVideoScrub } from './useVideoScrub';
 import Story from './components/Story';
 import Creators from './components/Creators';
@@ -921,7 +921,7 @@ export default function App() {
 
           {/* 4) UPPER LAYER: Intro Light Matrix Hero (Active during p: 0.0 -> 0.16) */}
           <div
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-start pt-24 sm:justify-center sm:pt-0"
             style={{
               opacity: introLayerOpacity,
               visibility: introLayerOpacity > 0 ? 'visible' : 'hidden',
@@ -963,7 +963,7 @@ export default function App() {
             >
               {/* Central Title: Luxury Serif Cormorant Garamond, Single Line */}
               <h1
-                className="font-['Cormorant_Garamond',serif] text-white font-light uppercase tracking-[0.14em] leading-[1.05] mb-5 select-none whitespace-nowrap"
+                className="font-['Cormorant_Garamond',serif] text-white font-light uppercase tracking-[0.14em] leading-[1.05] mb-3 sm:mb-5 select-none whitespace-nowrap"
                 style={{
                   fontSize: 'clamp(2.1rem, 5.8vw, 4.8rem)',
                   textShadow: '0 0 60px rgba(255, 255, 255, 0.3), 0 2px 25px rgba(0, 0, 0, 0.95)',
@@ -975,7 +975,7 @@ export default function App() {
 
               {/* Subtitle */}
               <p
-                className="font-['Prompt'] text-purple-100/90 font-light tracking-wide leading-relaxed mb-4 max-w-xl hero-tagline"
+                className="font-['Prompt'] text-purple-100/90 font-light tracking-wide leading-relaxed mb-2.5 sm:mb-4 max-w-xl hero-tagline"
                 style={{
                   fontSize: 'clamp(0.95rem, 1.8vw, 1.45rem)',
                   textShadow: '0 2px 14px rgba(0, 0, 0, 0.9)',
@@ -984,7 +984,7 @@ export default function App() {
                 {t.hero.tagline}
               </p>
 
-              <p className="text-white/60 text-[10px] sm:text-xs tracking-[0.12em] uppercase font-light mb-8 w-full max-w-[310px] sm:max-w-xl leading-relaxed text-center break-words">
+              <p className="text-white/60 text-[10px] sm:text-xs tracking-[0.12em] uppercase font-light mb-5 sm:mb-8 w-full max-w-[310px] sm:max-w-xl leading-relaxed text-center break-words">
                 {t.hero.sub}
               </p>
 
@@ -1005,7 +1005,7 @@ export default function App() {
               </button>
 
               {/* Compact Horizontal Scrolling Logo Showcase Section (Item 1) */}
-              <div className="mt-8 sm:mt-10 w-full max-w-[450px] mx-auto px-2">
+              <div className="mt-6 sm:mt-10 w-full max-w-[450px] mx-auto px-2">
                 <p className="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-purple-200/60 mb-3 font-medium text-center">
                   {t.hero.trustedBrands}
                 </p>
@@ -1208,7 +1208,7 @@ export default function App() {
           aria-hidden="true"
         >
           <span className="hero-scroll-arrows">
-            <ArrowDown size={30} strokeWidth={2.4} />
+            <ChevronDown size={30} strokeWidth={2.3} />
           </span>
         </div>
       )}

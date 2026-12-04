@@ -6,7 +6,7 @@ const asset = (p) => {
   return `${base}${p.startsWith('/') ? p : '/' + p}`;
 };
 
-// Curated real creator & partner clinic video showcase data
+// Curated real creator & partner clinic video showcase data (3 top clips per creator card)
 const johnyClips = [
   {
     id: 'johny-cj',
@@ -139,11 +139,196 @@ const jayClips = [
   },
 ];
 
+// First 3 clips shown in CHL Creator Card
+const chlCardClips = [
+  {
+    id: 'chl-03',
+    title: 'เทคนิคล่าคะแนน ม.ปลาย',
+    platform: 'TikTok',
+    views: 1450000,
+    poster: asset('/images/posters/chl-03.jpg'),
+    src: asset('/videos/creators/chl-03.mp4'),
+    platformUrl: null,
+    description: 'แชร์เทคนิคการล่าคะแนนสอบภาษาจีนสำหรับน้องๆ มัธยมปลาย สนุก เข้าใจง่าย ใช้ได้จริง',
+  },
+  {
+    id: 'chl-07',
+    title: 'ไปจีนไม่รู้ 5 คำนี้ซวย!',
+    platform: 'Reels',
+    views: 1820000,
+    poster: asset('/images/posters/chl-07.jpg'),
+    src: asset('/videos/creators/chl-07.mp4'),
+    platformUrl: null,
+    description: 'รวม 5 ศัพท์ภาษาจีนเอาตัวรอดเมื่อไปเที่ยวจีน ตัดต่อจังหวะกระชับชวนดูจนจบ',
+  },
+  {
+    id: 'chl-10',
+    title: 'สาดไปสมาชิก! ภาษาจีน',
+    platform: 'Shorts',
+    views: 1180000,
+    poster: asset('/images/posters/chl-10.jpg'),
+    src: asset('/videos/creators/chl-10.mp4'),
+    platformUrl: null,
+    description: 'สอนคำฮิตและประโยคภาษาจีนสุดไวรัลแบบสนุกสนาน เข้าถึงกลุ่มคนรุ่นใหม่',
+  },
+];
+
+// First 3 clips shown in W-Life Creator Card
+const wlifeCardClips = [
+  {
+    id: 'wlife-02',
+    title: 'ฝากครรภ์ช้าสุดกี่สัปดาห์',
+    platform: 'TikTok',
+    views: 1360000,
+    poster: asset('/images/posters/wlife-02.jpg'),
+    src: asset('/videos/creators/wlife-02.mp4'),
+    platformUrl: null,
+    description: 'สาระสำคัญที่คุณแม่มือใหม่ต้องรู้เรื่องช่วงเวลาฝากครรภ์ โดยแพทย์ผู้เชี่ยวชาญจาก W-Life',
+  },
+  {
+    id: 'wlife-03',
+    title: 'แม่ท้องได้ลูกหญิงมากกว่าชาย',
+    platform: 'Reels',
+    views: 1640000,
+    poster: asset('/images/posters/wlife-03.jpg'),
+    src: asset('/videos/creators/wlife-03.mp4'),
+    platformUrl: null,
+    description: 'ไขข้อสงสัยเรื่องเพศทารกในครรภ์ด้วยข้อมูลทางการแพทย์ที่เข้าใจง่ายและน่าเชื่อถือ',
+  },
+  {
+    id: 'wlife-06a',
+    title: 'อัลตร้าซาวด์กำหนดคลอด',
+    platform: 'Shorts',
+    views: 1120000,
+    poster: asset('/images/posters/wlife-06a.jpg'),
+    src: asset('/videos/creators/wlife-06a.mp4'),
+    platformUrl: null,
+    description: 'อธิบายเหตุผลที่การอัลตร้าซาวด์แต่ละครั้งให้กำหนดคลอดต่างกัน ช่วยลดความกังวลของคุณแม่',
+  },
+];
+
+// Remaining unique clips (excluding the 3 per creator) exclusively for Section 03 (คอนเทนต์ที่อยากให้ดูต่อ)
 export const clips = [
-  ...johnyClips,
-  ...smileClips,
-  ...smilicaClips,
-  ...jayClips,
+  {
+    id: 'chl-13',
+    title: 'คนจีนพิมพ์ตัวเลขนี้แปลว่าอะไร',
+    platform: 'TikTok',
+    views: 1680000,
+    poster: asset('/images/posters/chl-13.jpg'),
+    src: asset('/videos/creators/chl-13.mp4'),
+    platformUrl: null,
+    description: 'ถอดรหัสตัวเลขแชทลับยอดฮิตของคนจีน สร้างคอมเมนต์และการแชร์ต่อสูงบนโซเชียล',
+  },
+  {
+    id: 'wlife-06b',
+    title: 'ใช้ยาคุมแล้วประจำเดือนไม่มา',
+    platform: 'Reels',
+    views: 1540000,
+    poster: asset('/images/posters/wlife-06b.jpg'),
+    src: asset('/videos/creators/wlife-06b.mp4'),
+    platformUrl: null,
+    description: 'ให้คำแนะนำสุขภาพผู้หญิงอย่างตรงจุด ช่วยคลายความกังวลและสร้างความเชื่อมั่นให้ผู้ติดตาม',
+  },
+  {
+    id: 'chl-16',
+    title: 'อยากเป็นท็อปจีนต้องทำข้อนี้',
+    platform: 'Shorts',
+    views: 1290000,
+    poster: asset('/images/posters/chl-16.jpg'),
+    src: asset('/videos/creators/chl-16.mp4'),
+    platformUrl: null,
+    description: 'ทริคพิชิตข้อสอบภาษาจีนระดับสูงที่ผู้เรียนแชร์เก็บไว้อ่านซ้ำอย่างต่อเนื่อง',
+  },
+  {
+    id: 'wlife-09',
+    title: 'แม่ตั้งครรภ์ท้องเริ่มป่องตอนไหน',
+    platform: 'TikTok',
+    views: 1410000,
+    poster: asset('/images/posters/wlife-09.jpg'),
+    src: asset('/videos/creators/wlife-09.mp4'),
+    platformUrl: null,
+    description: 'ตอบคำถามยอดฮิตของคุณแม่ตั้งครรภ์ ด้วยการตัดต่อภาพประกอบชัดเจนและเป็นกันเอง',
+  },
+  {
+    id: 'chl-17',
+    title: '90% เด็กไทยผิดโจทย์ข้อนี้!',
+    platform: 'Reels',
+    views: 1950000,
+    poster: asset('/images/posters/chl-17.jpg'),
+    src: asset('/videos/creators/chl-17.mp4'),
+    platformUrl: null,
+    description: 'เจาะจุดพลาดที่พบบ่อยในข้อสอบภาษาจีน ดึงความสนใจตั้งแต่ 3 วินาทีแรกด้วย Hook คำถามท้าทาย',
+  },
+  {
+    id: 'wlife-11',
+    title: 'ลูกในท้องเริ่มกลับหัวกี่เดือน',
+    platform: 'Shorts',
+    views: 1230000,
+    poster: asset('/images/posters/wlife-11.jpg'),
+    src: asset('/videos/creators/wlife-11.mp4'),
+    platformUrl: null,
+    description: 'สรุปไทม์ไลน์พัฒนาการทารกในครรภ์ช่วงใกล้คลอด ฟังง่าย จบไวได้สาระครบ',
+  },
+  {
+    id: 'chl-20',
+    title: 'ทำข้อนี้ไม่ได้ อย่าเพิ่งบอกเก่งจีน',
+    platform: 'TikTok',
+    views: 1740000,
+    poster: asset('/images/posters/chl-20.jpg'),
+    src: asset('/videos/creators/chl-20.mp4'),
+    platformUrl: null,
+    description: 'คอนเทนต์ Quiz ท้าลองความรู้ภาษาจีน กระตุ้นยอดตอบคำถามในคอมเมนต์และ Retention สูง',
+  },
+  {
+    id: 'wlife-17',
+    title: 'คนท้องทำไมชอบนอยด์',
+    platform: 'Reels',
+    views: 1480000,
+    poster: asset('/images/posters/wlife-17.jpg'),
+    src: asset('/videos/creators/wlife-17.mp4'),
+    platformUrl: null,
+    description: 'เล่าเรื่องฮอร์โมนและอารมณ์ของคุณแม่ตั้งครรภ์อย่างเข้าใจ สร้างยอดแชร์ให้คุณพ่อได้ดูตาม',
+  },
+  {
+    id: 'chl-27',
+    title: 'อิหยังวะ ภาษาจีนพูดยังไง',
+    platform: 'Shorts',
+    views: 1380000,
+    poster: asset('/images/posters/chl-27.jpg'),
+    src: asset('/videos/creators/chl-27.mp4'),
+    platformUrl: null,
+    description: 'สอนศัพท์อุทานและวลีภาษาพูดแบบเจ้าของภาษาในสไตล์สนุกสนานและจำง่าย',
+  },
+  {
+    id: 'wlife-23',
+    title: 'อัลตร้าซาวด์ 2 ครั้งสำคัญ',
+    platform: 'TikTok',
+    views: 1190000,
+    poster: asset('/images/posters/wlife-23.jpg'),
+    src: asset('/videos/creators/wlife-23.mp4'),
+    platformUrl: null,
+    description: 'สรุปช่วงเวลาตรวจอัลตร้าซาวด์สำคัญที่คุณแม่ไม่ควรพลาด สื่อสารชัดเจนดูน่าเชื่อถือ',
+  },
+  {
+    id: 'chl-28',
+    title: 'Beyond Chinese',
+    platform: 'Reels',
+    views: 1120000,
+    poster: asset('/images/posters/chl-28.jpg'),
+    src: asset('/videos/creators/chl-28.mp4'),
+    platformUrl: null,
+    description: 'ยกระดับภาพลักษณ์สถาบันภาษาจีนให้ทันสมัย สร้างแรงบันดาลใจในการเรียนรู้ภาษาที่สาม',
+  },
+  {
+    id: 'wlife-26',
+    title: 'เนื้องอกมดลูกกินน้ำมะพร้าวได้ไหม',
+    platform: 'Shorts',
+    views: 1620000,
+    poster: asset('/images/posters/wlife-26.jpg'),
+    src: asset('/videos/creators/wlife-26.mp4'),
+    platformUrl: null,
+    description: 'เคลียร์ชัดทุกความเชื่อเรื่องโภชนาการและสุขภาพสตรี ดึงดูดกลุ่มเป้าหมายสุขภาพโดยตรง',
+  },
 ];
 
 export const creators = [
@@ -186,6 +371,26 @@ export const creators = [
     portraitImg: asset('/images/creators/jay-trend.png'),
     clips: jayClips,
     color: '#252e45',
+  },
+  {
+    id: 'chl',
+    name: 'CHL ภาษาจีน',
+    role: 'สถาบันสอนภาษาจีน & คอนเทนต์ความรู้',
+    views: 4450000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/chl-badge.png'),
+    clips: chlCardClips,
+    color: '#3a241c',
+  },
+  {
+    id: 'wlife',
+    name: 'W-Life ดับเบิ้ลยูไลฟ์',
+    role: 'คู่คิดสุขภาพผู้หญิง & แม่และเด็ก',
+    views: 4120000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/wlife-badge.png'),
+    clips: wlifeCardClips,
+    color: '#1b2e47',
   },
 ];
 

@@ -178,6 +178,11 @@ html[lang="en"] .creators-heading h2 {
   border-radius: 50%;
 }
 
+.sticker-chl .creator-logo-sticker-inner img {
+  object-fit: contain;
+  padding: 10%;
+}
+
 .creator-profile {
   position: relative;
   min-height: 185px;

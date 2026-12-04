@@ -1469,7 +1469,7 @@ html[lang="zh"] .eyebrow {
 .hero-scroll-indicator {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 40px;
   transform: translateX(-50%);
   z-index: 45;
   pointer-events: none;
@@ -1510,7 +1510,7 @@ html[lang="zh"] .eyebrow {
 
 @media (max-width: 768px) {
   .hero-scroll-indicator {
-    bottom: 22px;
+    bottom: 36px;
   }
 }
 
