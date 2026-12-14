@@ -605,10 +605,9 @@ export const clips = [
   },
 ];
 
-// TOP 11 sorted descending by total cumulative views (highest to lowest):
-// 1. ป๋ามัก (12.5M) -> 2. FIN Dental (7.7M) -> 3. หมอต่อ หมอสูติ (4.43M) -> 4. SOL Dental (2.86M)
-// -> 5. Many's Journey (2.27M) -> 6. Johny Jle (1.16M) -> 7. LNC (1.05M) -> 8. CEF (1.00M)
-// -> 9. SIAM Park (587K) -> 10. Smilica Dental Clinic (302.9K) -> 11. Madam Bam (267.3K)
+// TOP 11 in requested creator/brand order (with each creator's clips sorted descending by views):
+// 1. ป๋ามัก -> 2. Johny Jle -> 3. Many's Journey -> 4. SOL Dental -> 5. หมอต่อ หมอสูติ
+// -> 6. CEF -> 7. LNC -> 8. FIN Dental -> 9. SIAM Park -> 10. Smilica Dental Clinic -> 11. Madam Bam
 export const creators = [
   {
     id: 'pamak',
@@ -621,34 +620,14 @@ export const creators = [
     color: '#3c2a18',
   },
   {
-    id: 'fin',
-    name: 'FIN Dental',
-    role: 'คลินิกทันตกรรม & คอนเทนต์จัดฟันครบวงจร',
-    views: 7700000,
-    type: 'brand',
-    portraitImg: asset('/images/creators/fin-badge.png'),
-    clips: finClips,
-    color: '#183645',
-  },
-  {
-    id: 'mortor',
-    name: 'หมอต่อ หมอสูติ',
-    role: 'สูตินรีเวช สุขภาพสตรี & การดูแลครรภ์',
-    views: 4430000,
-    type: 'brand',
-    portraitImg: asset('/images/creators/mortor-badge.png'),
-    clips: mortorClips,
-    color: '#1a3826',
-  },
-  {
-    id: 'sol',
-    name: 'SOL Dental',
-    role: 'คลินิกทันตกรรมจัดฟัน & ความรู้สุขภาพฟัน',
-    views: 2863000,
-    type: 'brand',
-    portraitImg: asset('/images/creators/sol-badge.png'),
-    clips: solClips,
-    color: '#34301f',
+    id: 'johny',
+    name: 'Johny Jle',
+    role: 'คอนเทนต์ธุรกิจ การตลาด และเรื่องราวรอบตัว',
+    views: 1158000,
+    type: 'person',
+    portraitImg: asset('/images/creators/johny-jle.png'),
+    clips: johnyClips,
+    color: '#3c1e45',
   },
   {
     id: 'many',
@@ -661,14 +640,34 @@ export const creators = [
     color: '#1b353c',
   },
   {
-    id: 'johny',
-    name: 'Johny Jle',
-    role: 'คอนเทนต์ธุรกิจ การตลาด และเรื่องราวรอบตัว',
-    views: 1158000,
-    type: 'person',
-    portraitImg: asset('/images/creators/johny-jle.png'),
-    clips: johnyClips,
-    color: '#3c1e45',
+    id: 'sol',
+    name: 'SOL Dental',
+    role: 'คลินิกทันตกรรมจัดฟัน & ความรู้สุขภาพฟัน',
+    views: 2863000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/sol-badge.png'),
+    clips: solClips,
+    color: '#34301f',
+  },
+  {
+    id: 'mortor',
+    name: 'หมอต่อ หมอสูติ',
+    role: 'สูตินรีเวช สุขภาพสตรี & การดูแลครรภ์',
+    views: 4430000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/mortor-badge.png'),
+    clips: mortorClips,
+    color: '#1a3826',
+  },
+  {
+    id: 'cef',
+    name: 'CEF',
+    role: 'ศูนย์รักษาผู้มีบุตรยาก & สุขภาพครอบครัว',
+    views: 1004000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/cef-badge.png'),
+    clips: cefClips,
+    color: '#183247',
   },
   {
     id: 'lnc',
@@ -681,14 +680,14 @@ export const creators = [
     color: '#3d192b',
   },
   {
-    id: 'cef',
-    name: 'CEF',
-    role: 'ศูนย์รักษาผู้มีบุตรยาก & สุขภาพครอบครัว',
-    views: 1004000,
+    id: 'fin',
+    name: 'FIN Dental',
+    role: 'คลินิกทันตกรรม & คอนเทนต์จัดฟันครบวงจร',
+    views: 7700000,
     type: 'brand',
-    portraitImg: asset('/images/creators/cef-badge.png'),
-    clips: cefClips,
-    color: '#183247',
+    portraitImg: asset('/images/creators/fin-badge.png'),
+    clips: finClips,
+    color: '#183645',
   },
   {
     id: 'siam',
