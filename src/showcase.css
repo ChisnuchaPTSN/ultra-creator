@@ -178,9 +178,14 @@ html[lang="en"] .creators-heading h2 {
   border-radius: 50%;
 }
 
-.sticker-chl .creator-logo-sticker-inner img {
+.sticker-chl .creator-logo-sticker-inner img,
+.sticker-mortor .creator-logo-sticker-inner img,
+.sticker-cef .creator-logo-sticker-inner img,
+.sticker-lnc .creator-logo-sticker-inner img,
+.sticker-fin .creator-logo-sticker-inner img,
+.sticker-smilica .creator-logo-sticker-inner img {
   object-fit: contain;
-  padding: 10%;
+  padding: 12%;
 }
 
 .creator-profile {
@@ -253,6 +258,12 @@ html[lang="en"] .creators-heading h2 {
   gap: 16px;
   position: relative;
   z-index: 2;
+}
+
+.creator-films.is-two-clips {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 72%;
+  margin-inline: auto;
 }
 
 .creator-card-foot {

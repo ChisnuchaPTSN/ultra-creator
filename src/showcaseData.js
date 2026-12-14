@@ -6,7 +6,40 @@ const asset = (p) => {
   return `${base}${p.startsWith('/') ? p : '/' + p}`;
 };
 
-// Curated real creator & partner clinic video showcase data (3 top clips per creator card)
+// TOP 10 Creators & Partner Clinics for Section 02 (ครีเอเตอร์แต่ละคน มีเรื่องที่ต่างกัน)
+const pamakClips = [
+  {
+    id: 'pamak-01',
+    title: 'ทำไมตึกญี่ปุ่นถึงไม่ถล่ม?!',
+    platform: 'TikTok',
+    views: 2450000,
+    poster: asset('/images/posters/pamak-01.jpg'),
+    src: asset('/videos/creators/pamak-01.mp4'),
+    platformUrl: null,
+    description: 'อธิบายหลักฟิสิกส์และวิศวกรรมเบื้องหลังอาคารป้องกันแผ่นดินไหวในญี่ปุ่นให้เข้าใจง่ายใน 30 วินาที',
+  },
+  {
+    id: 'pamak-02',
+    title: 'กระสุนปริศนา! ฟิสิกส์รอบตัว',
+    platform: 'Reels',
+    views: 2280000,
+    poster: asset('/images/posters/pamak-02.jpg'),
+    src: asset('/videos/creators/pamak-02.mp4'),
+    platformUrl: null,
+    description: 'ไขปริศนาการเคลื่อนที่และโมเมนตัมในเรื่องใกล้ตัวที่สนุกจนดูจบไม่รู้ตัว โดยป๋ามัก Ideal Physics',
+  },
+  {
+    id: 'pamak-03',
+    title: 'เจาะทะลุโลกได้จริงไหม',
+    platform: 'Shorts',
+    views: 2070000,
+    poster: asset('/images/posters/pamak-03.jpg'),
+    src: asset('/videos/creators/pamak-03.mp4'),
+    platformUrl: null,
+    description: 'พาคิดตามคำถามวิทย์สุดฮิตด้วยภาพประกอบเข้าใจง่าย ดึงยอดแชร์และคอมเมนต์ถล่มทลาย',
+  },
+];
+
 const johnyClips = [
   {
     id: 'johny-cj',
@@ -40,36 +73,191 @@ const johnyClips = [
   },
 ];
 
-const smileClips = [
+const manyClips = [
   {
-    id: 'smile-easy',
-    title: 'จัดฟันง่าย',
+    id: 'many-01',
+    title: 'จบมอดังไทย vs มอทั่วไปในต่างประเทศ',
     platform: 'TikTok',
-    views: 1420000,
-    poster: asset('/images/posters/smile-easy.jpg'),
-    src: asset('/videos/creators/smile-easy.mp4'),
+    views: 1180000,
+    poster: asset('/images/posters/many-01.jpg'),
+    src: asset('/videos/creators/many-01.mp4'),
     platformUrl: null,
-    description: 'คอนเทนต์ให้ความรู้ด้านทันตกรรมจัดฟัน ย่อยเรื่องยากให้เข้าใจง่ายและน่าเชื่อถือ',
+    description: 'แชร์มุมมอง CEO หญิงรุ่นใหม่กับการรับคนทำงานและแนวคิดการสร้างทีมให้เติบโต',
   },
   {
-    id: 'smile-hard',
-    title: 'เคสจัดฟันยาก',
+    id: 'many-02',
+    title: 'พามาดูขนมแต่ละยุคของโรงงาน!',
     platform: 'Reels',
-    views: 1580000,
-    poster: asset('/images/posters/smile-hard.jpg'),
-    src: asset('/videos/creators/smile-hard.mp4'),
+    views: 1090000,
+    poster: asset('/images/posters/many-02.jpg'),
+    src: asset('/videos/creators/many-02.mp4'),
     platformUrl: null,
-    description: 'เล่าเรื่องเคสจัดฟันซับซ้อนที่เปลี่ยนรอยยิ้มใหม่ สร้างความมั่นใจให้คนไข้ตัดสินใจง่ายขึ้น',
+    description: 'เล่าเรื่องธุรกิจครอบครัวและวิวัฒนาการขนมในโรงงานอย่างเป็นกันเองและน่าติดตาม',
   },
   {
-    id: 'smile-party',
-    title: 'เคสปาร์ตี้',
+    id: 'many-03',
+    title: 'อยากเป็นเถ้าแก่โรงงานขนม ต้องลงทุนกี่บาท',
     platform: 'Shorts',
-    views: 800000,
-    poster: asset('/images/posters/smile-party.jpg'),
-    src: asset('/videos/creators/smile-party.mp4'),
+    views: 1180000,
+    poster: asset('/images/posters/many-03.jpg'),
+    src: asset('/videos/creators/many-03.mp4'),
     platformUrl: null,
-    description: 'ถ่ายทอดบรรยากาศสนุกสนานและรีวิวจริงจากคลินิก ให้เข้าถึงคนรุ่นใหม่ได้ง่ายยิ่งขึ้น',
+    description: 'เปิดเบื้องหลังการทำธุรกิจโรงงานขนมและตัวเลขการลงทุนจริง ดึงดูดกลุ่ม SME และเจ้าของธุรกิจ',
+  },
+];
+
+const solClips = [
+  {
+    id: 'sol-01',
+    title: 'อย่าจัดฟันตอน ม.6!?',
+    platform: 'TikTok',
+    views: 1240000,
+    poster: asset('/images/posters/sol-01.jpg'),
+    src: asset('/videos/creators/sol-01.mp4'),
+    platformUrl: null,
+    description: 'Hook คำถามชวนสงสัยสำหรับวัยเรียน พร้อมคำแนะนำจากทันตแพทย์เฉพาะทาง SOL Dental Clinic',
+  },
+  {
+    id: 'sol-02',
+    title: 'จัดฟันตอนไหนดีที่สุด!?',
+    platform: 'Reels',
+    views: 1050000,
+    poster: asset('/images/posters/sol-02.jpg'),
+    src: asset('/videos/creators/sol-02.mp4'),
+    platformUrl: null,
+    description: 'ไขคำตอบช่วงอายุและจังหวะการเริ่มจัดฟันที่คุ้มค่าและเห็นผลดีที่สุด',
+  },
+  {
+    id: 'sol-03',
+    title: 'ทำไมใส่เชน แล้วกลับมาใส่โอริง!?',
+    platform: 'Shorts',
+    views: 910000,
+    poster: asset('/images/posters/sol-03.jpg'),
+    src: asset('/videos/creators/sol-03.mp4'),
+    platformUrl: null,
+    description: 'ตอบคำถามยอดฮิตของคนจัดฟันด้วยภาพประกอบชัดเจน ช่วยสร้างความมั่นใจให้คนไข้ใหม่',
+  },
+];
+
+const mortorClips = [
+  {
+    id: 'mortor-01',
+    title: 'ลูกกินนมแม่แล้วเรียนรู้ไวจริงมั้ย!?',
+    platform: 'TikTok',
+    views: 2100000,
+    poster: asset('/images/posters/mortor-01.jpg'),
+    src: asset('/videos/creators/mortor-01.mp4'),
+    platformUrl: null,
+    description: 'คอนเทนต์ไวรัล 2.1M วิว ไขข้อสงสัยคุณแม่เรื่องพัฒนาการเด็กและนมแม่แบบเข้าใจง่าย โดยหมอต่อ ธนวรรธน์ คลินิก',
+  },
+  {
+    id: 'mortor-02',
+    title: 'ประจำเดือนเป็นลิ่ม เสี่ยงเนื้องอก จริงมั้ย!?',
+    platform: 'Reels',
+    views: 1500000,
+    poster: asset('/images/posters/mortor-02.jpg'),
+    src: asset('/videos/creators/mortor-02.mp4'),
+    platformUrl: null,
+    description: 'สาระสุขภาพสตรี 1.5M วิว ที่เล่าเรื่องอาการผิดปกติได้อย่างชัดเจน ชวนติดตามตั้งแต่ต้นจนจบ',
+  },
+  {
+    id: 'mortor-03',
+    title: 'คนท้องกินมะพร้าว ดีต่อลูกจริงมั้ย!?',
+    platform: 'Shorts',
+    views: 830300,
+    poster: asset('/images/posters/mortor-03.jpg'),
+    src: asset('/videos/creators/mortor-03.mp4'),
+    platformUrl: null,
+    description: 'เคลียร์ความเชื่อยอดฮิตของคุณแม่ตั้งครรภ์ 830.3K วิว ด้วยข้อมูลแพทย์ที่อบอุ่นและน่าเชื่อถือ',
+  },
+];
+
+const cefClips = [
+  {
+    id: 'cef-01',
+    title: 'สามีติดบุหรี่ เลิกนานแค่ไหน น้ำเชื้อถึงจะดี?!',
+    platform: 'TikTok',
+    views: 1080000,
+    poster: asset('/images/posters/cef-01.jpg'),
+    src: asset('/videos/creators/cef-01.mp4'),
+    platformUrl: null,
+    description: 'สาระเตรียมความพร้อมมีบุตรจากแพทย์ CEF IVF & Wellness Center ที่แชร์ต่อกันสูง',
+  },
+  {
+    id: 'cef-02',
+    title: 'ภรรยาเคยทำหมัน อยากมีลูก ทำได้มั้ย!?',
+    platform: 'Reels',
+    views: 920000,
+    poster: asset('/images/posters/cef-02.jpg'),
+    src: asset('/videos/creators/cef-02.mp4'),
+    platformUrl: null,
+    description: 'อธิบายทางเลือกทางการแพทย์สมัยใหม่สำหรับครอบครัวที่อยากมีบุตรอย่างเข้าใจง่าย',
+  },
+  {
+    id: 'cef-03',
+    title: 'คลอดเอง VS ผ่าคลอด!?',
+    platform: 'Shorts',
+    views: 850000,
+    poster: asset('/images/posters/cef-03.jpg'),
+    src: asset('/videos/creators/cef-03.mp4'),
+    platformUrl: null,
+    description: 'เปรียบเทียบข้อดี-ข้อควรรู้ระหว่างการคลอดธรรมชาติและผ่าคลอดอย่างตรงจุด',
+  },
+];
+
+const lncClips = [
+  {
+    id: 'lnc-01',
+    title: 'เด็กไม่ได้เกลียดคณิต… แต่เกลียดวิธีการสอน',
+    platform: 'TikTok',
+    views: 1320000,
+    poster: asset('/images/posters/lnc-01.jpg'),
+    src: asset('/videos/creators/lnc-01.mp4'),
+    platformUrl: null,
+    description: 'เปิดมุมมองการเรียนคณิตศาสตร์ให้สนุกและเข้าใจแก่นแท้ ไม่ใช่แค่ท่องจำ โดยสถาบัน LNC',
+  },
+  {
+    id: 'lnc-02',
+    title: 'เรือเบรคยังไง! เรียนวิทย์ให้เข้าใจจริง',
+    platform: 'Reels',
+    views: 1080000,
+    poster: asset('/images/posters/lnc-02.jpg'),
+    src: asset('/videos/creators/lnc-02.mp4'),
+    platformUrl: null,
+    description: 'เชื่อมโยงวิทยาศาสตร์กับเหตุการณ์จริงรอบตัว กระตุ้นความอยากรู้ของผู้เรียน',
+  },
+];
+
+const finClips = [
+  {
+    id: 'fin-01',
+    title: 'จัดฟันครั้งแรก ต้องเตรียมงบเท่าไหร่!?',
+    platform: 'TikTok',
+    views: 980000,
+    poster: asset('/images/posters/fin-01.jpg'),
+    src: asset('/videos/creators/fin-01.mp4'),
+    platformUrl: null,
+    description: 'ตอบคำถามคนอยากจัดฟันแบบตรงไปตรงมา ปูทางสู่การนัดปรึกษาคลินิก FIN Dental',
+  },
+  {
+    id: 'fin-02',
+    title: 'อายุเท่าไหร่ ถึงจัดฟันได้?',
+    platform: 'Reels',
+    views: 840000,
+    poster: asset('/images/posters/fin-02.jpg'),
+    src: asset('/videos/creators/fin-02.mp4'),
+    platformUrl: null,
+    description: 'สรุปเกณฑ์อายุและความพร้อมของฟันที่เหมาะกับการจัดฟันในคลิปสั้นกระชับ',
+  },
+  {
+    id: 'fin-03',
+    title: '3 เคส ที่จัดฟันแล้วฟันเข้าที่ง่าย!',
+    platform: 'Shorts',
+    views: 830000,
+    poster: asset('/images/posters/fin-03.jpg'),
+    src: asset('/videos/creators/fin-03.mp4'),
+    platformUrl: null,
+    description: 'จัดลิสต์ปัญหาฟันยอดฮิตที่จัดแล้วเห็นการเปลี่ยนแปลงชัด ช่วยเพิ่มยอดทักแชทคลินิก',
   },
 ];
 
@@ -106,10 +294,54 @@ const smilicaClips = [
   },
 ];
 
-const jayClips = [
+const bamClips = [
+  {
+    id: 'bam-01',
+    title: '3 ข้อต้องห้าม ผ่อนมือถือกับมาดามแบม',
+    platform: 'TikTok',
+    views: 92600,
+    poster: asset('/images/posters/bam-01.jpg'),
+    src: asset('/videos/creators/bam-01.mp4'),
+    platformUrl: null,
+    description: 'สร้างความน่าเชื่อถือและกติกาที่ชัดเจนสำหรับลูกค้าผ่อนมือถือ กับมาดามแบม',
+  },
+  {
+    id: 'bam-02',
+    title: 'ลาดพร้าว พร้อมยัง!?',
+    platform: 'Reels',
+    views: 91900,
+    poster: asset('/images/posters/bam-02.jpg'),
+    src: asset('/videos/creators/bam-02.mp4'),
+    platformUrl: null,
+    description: 'คอนเทนต์เปิดตัวสาขาลาดพร้าวด้วยพลังการนำเสนอที่เป็นเอกลักษณ์และดึงดูดลูกค้าหน้าใหม่',
+  },
+  {
+    id: 'bam-03',
+    title: 'iPhone 17 Pro Max ดาวน์ 999!?',
+    platform: 'Shorts',
+    views: 82800,
+    poster: asset('/images/posters/bam-03.jpg'),
+    src: asset('/videos/creators/bam-03.mp4'),
+    platformUrl: null,
+    description: 'โปรโมชันชวนคลิกและปูสคริปต์ชัดเจน กระตุ้นการทักสอบถามปิดการขายทันที',
+  },
+];
+
+// All clips from creators/brands NOT in TOP 10 -> Section 03 (คอนเทนต์ที่อยากให้ดูต่อ)
+export const clips = [
+  {
+    id: 'siampark-01',
+    title: 'หมา 4 สายพันธุ์ ไม่แนะนำมือใหม่เลี้ยง!?',
+    platform: 'TikTok',
+    views: 227000,
+    poster: asset('/images/posters/siampark-01.jpg'),
+    src: asset('/videos/creators/siampark-01.mp4'),
+    platformUrl: null,
+    description: 'แนะนำการเลือกเลี้ยงสุนัขให้เหมาะกับมือใหม่ โดยทีมสัตวแพทย์ Siam Park Animal Hospital',
+  },
   {
     id: 'jay-hyrox',
-    title: 'Hyrox',
+    title: 'Hyrox — เจ เจาะเทรนด์',
     platform: 'TikTok',
     views: 1920000,
     poster: asset('/images/posters/jay-hyrox.jpg'),
@@ -118,29 +350,15 @@ const jayClips = [
     description: 'เกาะติดเทรนด์กีฬา Hyrox ที่กำลังมาแรง ตัดต่อจังหวะเร้าใจตามกระแสโลกโซเชียล',
   },
   {
-    id: 'jay-chula',
-    title: 'จุฬาฯ',
-    platform: 'Reels',
-    views: 1480000,
-    poster: asset('/images/posters/jay-chula.jpg'),
-    src: asset('/videos/creators/jay-chula.mp4'),
+    id: 'smile-easy',
+    title: 'จัดฟันง่าย — Smile Together',
+    platform: 'TikTok',
+    views: 1420000,
+    poster: asset('/images/posters/smile-easy.jpg'),
+    src: asset('/videos/creators/smile-easy.mp4'),
     platformUrl: null,
-    description: 'พาเจาะเทรนด์และเรื่องราวน่าสนใจในรั้วจุฬาฯ ด้วยสไตล์การเล่าเรื่องที่เป็นเอกลักษณ์',
+    description: 'คอนเทนต์ให้ความรู้ด้านทันตกรรมจัดฟัน ย่อยเรื่องยากให้เข้าใจง่ายและน่าเชื่อถือ',
   },
-  {
-    id: 'jay-glasses',
-    title: 'วิ่งแลกแว่น',
-    platform: 'Shorts',
-    views: 1200000,
-    poster: asset('/images/posters/jay-glasses.jpg'),
-    src: asset('/videos/creators/jay-glasses.mp4'),
-    platformUrl: null,
-    description: 'คอนเทนต์ Challenge วิ่งแลกแว่นสุดสนุก ดึงดูดการมีส่วนร่วมและยอดแชร์สูง',
-  },
-];
-
-// First 3 clips shown in CHL Creator Card
-const chlCardClips = [
   {
     id: 'chl-03',
     title: 'เทคนิคล่าคะแนน ม.ปลาย',
@@ -150,6 +368,46 @@ const chlCardClips = [
     src: asset('/videos/creators/chl-03.mp4'),
     platformUrl: null,
     description: 'แชร์เทคนิคการล่าคะแนนสอบภาษาจีนสำหรับน้องๆ มัธยมปลาย สนุก เข้าใจง่าย ใช้ได้จริง',
+  },
+  {
+    id: 'wlife-02',
+    title: 'ฝากครรภ์ช้าสุดกี่สัปดาห์',
+    platform: 'TikTok',
+    views: 1360000,
+    poster: asset('/images/posters/wlife-02.jpg'),
+    src: asset('/videos/creators/wlife-02.mp4'),
+    platformUrl: null,
+    description: 'สาระสำคัญที่คุณแม่มือใหม่ต้องรู้เรื่องช่วงเวลาฝากครรภ์ โดยแพทย์ผู้เชี่ยวชาญจาก W-Life',
+  },
+  {
+    id: 'siampark-02',
+    title: 'เลี้ยงหมาแมว อย่าให้อาหารแบบนี้!',
+    platform: 'Reels',
+    views: 230000,
+    poster: asset('/images/posters/siampark-02.jpg'),
+    src: asset('/videos/creators/siampark-02.mp4'),
+    platformUrl: null,
+    description: 'เตือนภัยอาหารอันตรายสำหรับสัตว์เลี้ยงด้วยข้อมูลชัดเจนจากโรงพยาบาลสัตว์สยามพาร์ค',
+  },
+  {
+    id: 'jay-chula',
+    title: 'จุฬาฯ — เจ เจาะเทรนด์',
+    platform: 'Reels',
+    views: 1480000,
+    poster: asset('/images/posters/jay-chula.jpg'),
+    src: asset('/videos/creators/jay-chula.mp4'),
+    platformUrl: null,
+    description: 'พาเจาะเทรนด์และเรื่องราวน่าสนใจในรั้วจุฬาฯ ด้วยสไตล์การเล่าเรื่องที่เป็นเอกลักษณ์',
+  },
+  {
+    id: 'smile-hard',
+    title: 'เคสจัดฟันยาก — Smile Together',
+    platform: 'Reels',
+    views: 1580000,
+    poster: asset('/images/posters/smile-hard.jpg'),
+    src: asset('/videos/creators/smile-hard.mp4'),
+    platformUrl: null,
+    description: 'เล่าเรื่องเคสจัดฟันซับซ้อนที่เปลี่ยนรอยยิ้มใหม่ สร้างความมั่นใจให้คนไข้ตัดสินใจง่ายขึ้น',
   },
   {
     id: 'chl-07',
@@ -162,30 +420,6 @@ const chlCardClips = [
     description: 'รวม 5 ศัพท์ภาษาจีนเอาตัวรอดเมื่อไปเที่ยวจีน ตัดต่อจังหวะกระชับชวนดูจนจบ',
   },
   {
-    id: 'chl-10',
-    title: 'สาดไปสมาชิก! ภาษาจีน',
-    platform: 'Shorts',
-    views: 1180000,
-    poster: asset('/images/posters/chl-10.jpg'),
-    src: asset('/videos/creators/chl-10.mp4'),
-    platformUrl: null,
-    description: 'สอนคำฮิตและประโยคภาษาจีนสุดไวรัลแบบสนุกสนาน เข้าถึงกลุ่มคนรุ่นใหม่',
-  },
-];
-
-// First 3 clips shown in W-Life Creator Card
-const wlifeCardClips = [
-  {
-    id: 'wlife-02',
-    title: 'ฝากครรภ์ช้าสุดกี่สัปดาห์',
-    platform: 'TikTok',
-    views: 1360000,
-    poster: asset('/images/posters/wlife-02.jpg'),
-    src: asset('/videos/creators/wlife-02.mp4'),
-    platformUrl: null,
-    description: 'สาระสำคัญที่คุณแม่มือใหม่ต้องรู้เรื่องช่วงเวลาฝากครรภ์ โดยแพทย์ผู้เชี่ยวชาญจาก W-Life',
-  },
-  {
     id: 'wlife-03',
     title: 'แม่ท้องได้ลูกหญิงมากกว่าชาย',
     platform: 'Reels',
@@ -194,6 +428,46 @@ const wlifeCardClips = [
     src: asset('/videos/creators/wlife-03.mp4'),
     platformUrl: null,
     description: 'ไขข้อสงสัยเรื่องเพศทารกในครรภ์ด้วยข้อมูลทางการแพทย์ที่เข้าใจง่ายและน่าเชื่อถือ',
+  },
+  {
+    id: 'siampark-03',
+    title: 'สุนัข 1 พันธุ์ ที่หมออยากเลี้ยง!?',
+    platform: 'Shorts',
+    views: 130000,
+    poster: asset('/images/posters/siampark-03.jpg'),
+    src: asset('/videos/creators/siampark-03.mp4'),
+    platformUrl: null,
+    description: 'มุมมองน่ารักจากคุณหมอสัตวแพทย์กับสายพันธุ์สุนัขที่ดูแลง่ายและน่าเอ็นดู',
+  },
+  {
+    id: 'jay-glasses',
+    title: 'วิ่งแลกแว่น — เจ เจาะเทรนด์',
+    platform: 'Shorts',
+    views: 1200000,
+    poster: asset('/images/posters/jay-glasses.jpg'),
+    src: asset('/videos/creators/jay-glasses.mp4'),
+    platformUrl: null,
+    description: 'คอนเทนต์ Challenge วิ่งแลกแว่นสุดสนุก ดึงดูดการมีส่วนร่วมและยอดแชร์สูง',
+  },
+  {
+    id: 'smile-party',
+    title: 'เคสปาร์ตี้ — Smile Together',
+    platform: 'Shorts',
+    views: 800000,
+    poster: asset('/images/posters/smile-party.jpg'),
+    src: asset('/videos/creators/smile-party.mp4'),
+    platformUrl: null,
+    description: 'ถ่ายทอดบรรยากาศสนุกสนานและรีวิวจริงจากคลินิก ให้เข้าถึงคนรุ่นใหม่ได้ง่ายยิ่งขึ้น',
+  },
+  {
+    id: 'chl-10',
+    title: 'สาดไปสมาชิก! ภาษาจีน',
+    platform: 'Shorts',
+    views: 1180000,
+    poster: asset('/images/posters/chl-10.jpg'),
+    src: asset('/videos/creators/chl-10.mp4'),
+    platformUrl: null,
+    description: 'สอนคำฮิตและประโยคภาษาจีนสุดไวรัลแบบสนุกสนาน เข้าถึงกลุ่มคนรุ่นใหม่',
   },
   {
     id: 'wlife-06a',
@@ -205,10 +479,6 @@ const wlifeCardClips = [
     platformUrl: null,
     description: 'อธิบายเหตุผลที่การอัลตร้าซาวด์แต่ละครั้งให้กำหนดคลอดต่างกัน ช่วยลดความกังวลของคุณแม่',
   },
-];
-
-// Remaining unique clips (excluding the 3 per creator) exclusively for Section 03 (คอนเทนต์ที่อยากให้ดูต่อ)
-export const clips = [
   {
     id: 'chl-13',
     title: 'คนจีนพิมพ์ตัวเลขนี้แปลว่าอะไร',
@@ -331,7 +601,20 @@ export const clips = [
   },
 ];
 
+// Exact TOP 10 order requested:
+// 1. ป๋ามัก 2. Johny Jle 3. Many's Journey 4. SOL Dental 5. หมอต่อ หมอสูติ
+// 6. CEF 7. LNC 8. FIN Dental 9. Smilica Dental Clinic 10. Madam Bam
 export const creators = [
+  {
+    id: 'pamak',
+    name: 'ป๋ามัก',
+    role: 'ฟิสิกส์รอบตัว & คอนเทนต์วิทย์สุดไวรัล',
+    views: 6800000,
+    type: 'person',
+    portraitImg: asset('/images/creators/pa-mak.png'),
+    clips: pamakClips,
+    color: '#3c2a18',
+  },
   {
     id: 'johny',
     name: 'Johny Jle',
@@ -343,14 +626,64 @@ export const creators = [
     color: '#3c1e45',
   },
   {
-    id: 'smile',
-    name: 'Smile Together Clinic',
-    role: 'คลินิกทันตกรรม & คอนเทนต์จัดฟัน',
-    views: 3800000,
+    id: 'many',
+    name: "Many's Journey",
+    role: 'เจ้าของธุรกิจ SME & ไลฟ์สไตล์ผู้บริหารรุ่นใหม่',
+    views: 3450000,
+    type: 'person',
+    portraitImg: asset('/images/creators/manys-journey.png'),
+    clips: manyClips,
+    color: '#1b353c',
+  },
+  {
+    id: 'sol',
+    name: 'SOL Dental',
+    role: 'คลินิกทันตกรรมจัดฟัน & ความรู้สุขภาพฟัน',
+    views: 3200000,
     type: 'brand',
-    portraitImg: asset('/images/creators/smile-together-badge.png'),
-    clips: smileClips,
-    color: '#1b3f39',
+    portraitImg: asset('/images/creators/sol-badge.png'),
+    clips: solClips,
+    color: '#34301f',
+  },
+  {
+    id: 'mortor',
+    name: 'หมอต่อ หมอสูติ',
+    role: 'สูตินรีเวช สุขภาพสตรี & การดูแลครรภ์',
+    views: 4430300,
+    type: 'brand',
+    portraitImg: asset('/images/creators/mortor-badge.png'),
+    clips: mortorClips,
+    color: '#1a3826',
+  },
+  {
+    id: 'cef',
+    name: 'CEF',
+    role: 'ศูนย์รักษาผู้มีบุตรยาก & สุขภาพครอบครัว',
+    views: 2850000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/cef-badge.png'),
+    clips: cefClips,
+    color: '#183247',
+  },
+  {
+    id: 'lnc',
+    name: 'LNC',
+    role: 'สถาบันกวดวิชาคณิตศาสตร์ & วิทยาศาสตร์',
+    views: 2400000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/lnc-badge.png'),
+    clips: lncClips,
+    color: '#3d192b',
+  },
+  {
+    id: 'fin',
+    name: 'FIN Dental',
+    role: 'คลินิกทันตกรรม & คอนเทนต์จัดฟันครบวงจร',
+    views: 2650000,
+    type: 'brand',
+    portraitImg: asset('/images/creators/fin-badge.png'),
+    clips: finClips,
+    color: '#183645',
   },
   {
     id: 'smilica',
@@ -363,34 +696,14 @@ export const creators = [
     color: '#431f27',
   },
   {
-    id: 'jay',
-    name: 'เจ เจาะเทรนด์',
-    role: 'เจาะกระแส ไลฟ์สไตล์ และเทรนด์ไวรัล',
-    views: 4600000,
+    id: 'bam',
+    name: 'Madam Bam',
+    role: 'ผ่อนมือถือ & คอนเทนต์รีวิวสมาร์ตโฟน',
+    views: 267300,
     type: 'person',
-    portraitImg: asset('/images/creators/jay-trend.png'),
-    clips: jayClips,
-    color: '#252e45',
-  },
-  {
-    id: 'chl',
-    name: 'CHL ภาษาจีน',
-    role: 'สถาบันสอนภาษาจีน & คอนเทนต์ความรู้',
-    views: 4450000,
-    type: 'brand',
-    portraitImg: asset('/images/creators/chl-badge.png'),
-    clips: chlCardClips,
-    color: '#3a241c',
-  },
-  {
-    id: 'wlife',
-    name: 'W-Life ดับเบิ้ลยูไลฟ์',
-    role: 'คู่คิดสุขภาพผู้หญิง & แม่และเด็ก',
-    views: 4120000,
-    type: 'brand',
-    portraitImg: asset('/images/creators/wlife-badge.png'),
-    clips: wlifeCardClips,
-    color: '#1b2e47',
+    portraitImg: asset('/images/creators/madam-bam.png'),
+    clips: bamClips,
+    color: '#1a382b',
   },
 ];
 

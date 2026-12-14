@@ -9,7 +9,6 @@ import Work from './components/Work';
 import Collective from './components/Collective';
 import ProjectDialog from './components/ProjectDialog';
 import VideoDialog from './components/VideoDialog';
-import FireflyCursor from './components/FireflyCursor';
 import Preloader from './components/Preloader';
 import FloatingLineButton from './components/FloatingLineButton';
 import ServicesPage from './pages/ServicesPage';
@@ -1225,9 +1224,6 @@ export default function App() {
       {/* INTERACTIVE MODALS */}
       <ProjectDialog project={project} onClose={() => setProject(null)} />
       <VideoDialog clip={clip} onClose={() => setClip(null)} t={t} />
-
-      {/* ATMOSPHERIC PARTICLE CURSOR */}
-      <FireflyCursor enabled={motion && !project && !clip} />
 
       {/* CINEMATIC PRELOADER SCREEN */}
       <Preloader onComplete={() => setIsSiteLoaded(true)} />
