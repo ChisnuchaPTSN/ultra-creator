@@ -25,8 +25,8 @@ export default function Story({ t }) {
   const achievements = [
     {
       icon: Eye,
-      number: p?.viewsNumber || '300,000,000+',
-      label: p?.viewsLabel || 'ยอดวิวกว่า 300 ล้านวิว',
+      number: p?.viewsNumber || '100,000,000+',
+      label: p?.viewsLabel || 'ยอดวิวกว่า 100 ล้านวิว',
       tag: p?.viewsTag || 'ORGANIC REACH & ENGAGEMENT',
       detail: p?.viewsDetail || 'ยอดการรับชมรวมของคอนเทนต์ที่สร้างยอด Engagement และเข้าถึงกลุ่มเป้าหมายอย่างแม่นยำบนทุกแพลตฟอร์ม',
     },

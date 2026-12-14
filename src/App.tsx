@@ -834,7 +834,7 @@ export default function App() {
                 visibility: s3Opacity > 0 ? 'visible' : 'hidden',
               }}
             >
-              <div className="max-w-2xl text-left drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
+              <div className="max-w-2xl text-left">
                 <Stagger visible={s3Opacity > 0.3} delayMs={0}>
                   <p className="text-purple-200/90 text-xs sm:text-sm tracking-[0.22em] font-medium uppercase mb-3">
                     {t.flythrough.s3Eyebrow}
@@ -843,7 +843,7 @@ export default function App() {
                     className="font-['Prompt'] font-light text-white leading-[1.25] mb-10 supertext-title"
                     style={{
                       fontSize: 'clamp(1.6rem, 3.2vw, 2.8rem)',
-                      textShadow: '0 2px 24px rgba(0, 0, 0, 0.95), 0 0 35px rgba(25, 8, 30, 0.9)',
+                      textShadow: '0 1px 6px rgba(0, 0, 0, 0.25)',
                     }}
                   >
                     {t.flythrough.s3Title}
@@ -856,19 +856,19 @@ export default function App() {
                     <div className="group border-l border-purple-300/35 pl-5 sm:pl-6">
                       <p
                         className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight font-variant-numeric tabular-nums bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent"
-                        style={{ filter: 'drop-shadow(0 2px 18px rgba(0, 0, 0, 0.85))' }}
+                        style={{ filter: 'drop-shadow(0 1px 3px rgba(0, 0, 0, 0.22))' }}
                       >
-                        <StatCounter target={200000000} suffix="+" active={s3Opacity > 0.3} />
+                        <StatCounter target={100000000} suffix="+" active={s3Opacity > 0.3} />
                       </p>
                       <p
                         className="text-sm sm:text-base text-purple-100 font-medium mt-2.5"
-                        style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}
+                        style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.25)' }}
                       >
                         {t.flythrough.s3ViewsLabel}
                       </p>
                       <p
                         className="text-xs text-purple-200/75 mt-1 leading-relaxed"
-                        style={{ textShadow: '0 1px 10px rgba(0, 0, 0, 0.9)' }}
+                        style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.22)' }}
                       >
                         {t.flythrough.s3ViewsSub}
                       </p>
@@ -879,19 +879,19 @@ export default function App() {
                     <div className="group border-l border-purple-300/35 pl-5 sm:pl-6">
                       <p
                         className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight font-variant-numeric tabular-nums bg-gradient-to-r from-white via-purple-100 to-fuchsia-200 bg-clip-text text-transparent"
-                        style={{ filter: 'drop-shadow(0 2px 18px rgba(0, 0, 0, 0.85))' }}
+                        style={{ filter: 'drop-shadow(0 1px 3px rgba(0, 0, 0, 0.22))' }}
                       >
-                        <StatCounter target={2000} suffix="+" active={s3Opacity > 0.3} />
+                        <StatCounter target={1000} suffix="+" active={s3Opacity > 0.3} />
                       </p>
                       <p
                         className="text-sm sm:text-base text-purple-100 font-medium mt-2.5"
-                        style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.9)' }}
+                        style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.25)' }}
                       >
                         {t.flythrough.s3VideosLabel}
                       </p>
                       <p
                         className="text-xs text-purple-200/75 mt-1 leading-relaxed"
-                        style={{ textShadow: '0 1px 10px rgba(0, 0, 0, 0.9)' }}
+                        style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.22)' }}
                       >
                         {t.flythrough.s3VideosSub}
                       </p>

@@ -75,7 +75,7 @@ export default function ShortShowcase({ onOpen, motion, t }) {
         }}
       >
         {clips.map((clip) => (
-          <VideoCard key={clip.id} clip={clip} onOpen={onOpen} motion={motion} />
+          <VideoCard key={clip.id} clip={clip} onOpen={(c) => onOpen({ ...c, hideViews: true })} motion={motion} showViews={false} />
         ))}
       </div>
       <p className="demo-caption">ผลงานคลิปสั้นคัดสรร · กดเพื่อรับชมและฟังเสียง</p>

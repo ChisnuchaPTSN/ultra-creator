@@ -183,6 +183,7 @@ html[lang="en"] .creators-heading h2 {
 .sticker-cef .creator-logo-sticker-inner img,
 .sticker-lnc .creator-logo-sticker-inner img,
 .sticker-fin .creator-logo-sticker-inner img,
+.sticker-siam .creator-logo-sticker-inner img,
 .sticker-smilica .creator-logo-sticker-inner img {
   object-fit: contain;
   padding: 12%;
@@ -406,9 +407,12 @@ html[lang="en"] .creators-heading h2 {
 .short-info > span {
   display: block;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.4;
   margin-top: 4px;
   color: #e2d4ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Controls */
